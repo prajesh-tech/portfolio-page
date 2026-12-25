@@ -15,32 +15,32 @@
     sync(); new MutationObserver(sync).observe(document.documentElement, {attributes:true, attributeFilter:['class']});
   });
 
-  /* 2. Smooth cursor: one rAF loop, runs only while moving, time-based easing (no lag build-up) */
+  /* 2. Smooth cursor: pointer tip is the hotspot, tight follow (~10ms), tilt only with speed */
   if (fine && !reduce) ready(() => {
     const el = document.createElement('div'); el.className = 'sc'; el.setAttribute('aria-hidden','true');
-    el.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 2.5 20 21l-8-4-8 4z"/></svg>';
+    el.innerHTML = '<svg viewBox="0 0 24 24"><path d="M3 2.5 20 11l-7.2 2.2L10 21z"/></svg>';
     document.body.appendChild(el);
-    let x=0,y=0,tx=0,ty=0,rot=0,trot=0,last=0,raf=0,shown=false;
+    let x=0,y=0,tx=0,ty=0,tilt=0,ttilt=0,last=0,raf=0,shown=false;
     const tick = t => {
-      const dt = Math.min(t - last, 50); last = t;
-      const k = 1 - Math.exp(-dt / 35), kr = 1 - Math.exp(-dt / 90);
+      const dt = Math.min(t - last, 40) || 16; last = t;
+      const k = 1 - Math.exp(-dt / 10), kt = 1 - Math.exp(-dt / 80);
+      const px = x, py = y;
       x += (tx - x) * k; y += (ty - y) * k;
-      let d = ((trot - rot + 540) % 360) - 180; rot += d * kr;
-      el.style.transform = `translate3d(${x}px,${y}px,0) rotate(${rot}deg)`;
-      raf = (Math.abs(tx-x) > .1 || Math.abs(ty-y) > .1 || Math.abs(d) > .5) ? requestAnimationFrame(tick) : 0;
+      ttilt = Math.max(-14, Math.min(14, (x - px) * 1.2)); tilt += (ttilt - tilt) * kt;
+      el.style.transform = `translate3d(${x}px,${y}px,0) rotate(${tilt}deg)`;
+      raf = (Math.abs(tx-x) > .1 || Math.abs(ty-y) > .1 || Math.abs(tilt) > .2) ? requestAnimationFrame(tick) : 0;
     };
     addEventListener('pointermove', e => {
       if (e.pointerType !== 'mouse') return;
-      const dx = e.clientX - tx, dy = e.clientY - ty;
       if (!shown) { x = tx = e.clientX; y = ty = e.clientY; shown = true; document.documentElement.classList.add('sc-active'); }
-      if (Math.hypot(dx, dy) > 3) trot = Math.atan2(dy, dx) * 180 / Math.PI + 90;
       tx = e.clientX; ty = e.clientY;
-      const t = e.target;
-      el.classList.toggle('on', !(t.closest && t.closest('input,textarea,select')));
-      el.classList.toggle('hot', !!(t.closest && t.closest('a,button,[role=tab]')));
+      const t = e.target, c = t && t.closest;
+      el.classList.toggle('on', !(c && t.closest('input,textarea,select')));
+      el.classList.toggle('hot', !!(c && t.closest('a,button,[role=tab]')));
       if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
     }, {passive:true});
     document.documentElement.addEventListener('mouseleave', () => el.classList.remove('on'));
+    document.addEventListener('visibilitychange', () => { if (document.hidden) el.classList.remove('on'); });
   });
 
   /* 3. Ripple on every button-like control (nav links excluded) */
@@ -94,5 +94,28 @@
       c.addEventListener('focusout', () => c.style.setProperty('--edge', 0));
       io && io.observe(c);
     });
+  });
+
+  /* 5. Misc: tab arrow keys, back-to-top, theme-color */
+  ready(() => {
+    const tabs = [...document.querySelectorAll('#project-filter-tabs [role=tab]')];
+    const setRoving = () => tabs.forEach(t => t.tabIndex = t.getAttribute('aria-selected') === 'true' ? 0 : -1);
+    setRoving();
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => setTimeout(setRoving));
+      t.addEventListener('keydown', e => {
+        const n = {ArrowRight:i+1, ArrowLeft:i-1, Home:0, End:tabs.length-1}[e.key];
+        if (n === undefined) return; e.preventDefault();
+        const nt = tabs[(n + tabs.length) % tabs.length]; nt.focus(); nt.click();
+      });
+    });
+    const top = document.getElementById('back-to-top');
+    if (top) {
+      top.addEventListener('click', () => scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'}));
+      addEventListener('scroll', () => top.classList.toggle('show', scrollY > 600), {passive:true});
+    }
+    const meta = document.getElementById('theme-color');
+    const setMeta = () => meta && (meta.content = document.documentElement.classList.contains('dark') ? '#09090b' : '#ffffff');
+    setMeta(); new MutationObserver(setMeta).observe(document.documentElement, {attributes:true, attributeFilter:['class']});
   });
 })();
