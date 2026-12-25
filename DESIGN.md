@@ -58,8 +58,6 @@ colors:
   text-primary-dark: '#fafafa'
   text-muted-light: '#71717a'
   text-muted-dark: '#a1a1aa'
-  dock-bg-light: rgba(255, 255, 255, 0.8)
-  dock-bg-dark: rgba(18, 18, 21, 0.8)
 typography:
   headline-hero:
     fontFamily: geist
@@ -145,7 +143,6 @@ spacing:
   space-2xl: 3rem
   space-3xl: 4.5rem
   grid-gutter: 1rem
-  dock-offset-bottom: 1.5rem
 ---
 
 ## Brand & Style
@@ -158,7 +155,7 @@ Key attributes:
 - **Monochromatic Purity:** High-contrast neutral hierarchy (stark blacks, zinc grays, clean whites) without distracting chromatic noise. Color is reserved exclusively for recognizable tech brand icons and external project badges.
 - **Micro-Precision Borders:** Crisp 1px structural outlines (`zinc-200` in light, `zinc-800` in dark) that clearly delineate content zones, tags, and cards without visual heaviness.
 - **Engineered Restraint:** Ample negative space, disciplined vertical cadence, and compact typography that mimics technical documentation and IDE interfaces.
-- **Floating Utility:** Grounded by an omnipresent, floating dock bar at the bottom viewport edge, providing persistent navigation and tactile social links.
+- **Floating Utility:** Grounded by a floating glassmorphic pill navigation bar at the top viewport edge, providing persistent section navigation, command menu access (`⌘K`), and theme switching.
 
 ## Colors
 
@@ -188,7 +185,6 @@ Grid & Layout Architecture:
 - **Single-Column Focus:** Main narrative elements (hero introduction, about statement, work experience timeline, and education list) live inside the central 42rem container with `mx-auto` and horizontal padding of `1.25rem` on mobile and `2rem` on desktop.
 - **Project Grid:** The "Projects" showcase breaks out into an intentional 2-column balanced grid (`grid-cols-1 sm:grid-cols-2`) with `1rem` gutters within the container boundary.
 - **Vertical Rhythm:** Major thematic blocks (About, Experience, Education, Projects, Hackathons, Contact) are separated by rhythmic vertical gaps of `space-2xl` (48px) to `space-3xl` (72px).
-- **Floating Dock Clearance:** The page content provides persistent bottom padding of at least `6rem` (96px) to guarantee that the fixed bottom dock bar never occludes text or active links.
 
 ## Elevation & Depth
 
@@ -196,7 +192,7 @@ This design system eschews heavy drop shadows in favor of **tactile planar surfa
 
 - **Card Surfaces:** Cards sit on the page with a subtle border (`1px solid var(--border-subtle)`). Shadows are either omitted or restricted to a barely visible ambient blur (`0 1px 2px 0 rgba(0, 0, 0, 0.05)`).
 - **Hover Transitions:** On hover, project cards subtly lift via a micro-transition (`transform: translateY(-2px)`) accompanied by a soft border brightening (`zinc-300` in light mode, `zinc-700` in dark mode).
-- **Floating Navigation Dock:** The persistent bottom dock uses an elevated glassmorphism model:
+- **Floating Pill Navigation:** The top floating pill navigation uses an elevated glassmorphism model:
   - Background: `rgba(255, 255, 255, 0.75)` in light mode, `rgba(18, 18, 21, 0.8)` in dark mode.
   - Backdrop Filter: `blur(12px) saturate(180%)`.
   - Border: `1px solid rgba(0, 0, 0, 0.08)` / `1px solid rgba(255, 255, 255, 0.1)`.
@@ -209,7 +205,7 @@ The design system employs a dual shape language: structured rounded rectangles f
 
 - **Project & Section Cards:** `rounded-xl` (0.75rem / 12px) to `rounded-2xl` (1rem / 16px). This rounds the outer perimeter while keeping code tags and preview media neatly framed.
 - **Badges, Action Buttons & Tech Pills:** Fully rounded pills (`rounded-full` / 9999px). All technology chips, link pills ("Website", "Source"), category labels ("My Projects", "Hackathons"), and avatar frames use full curvature.
-- **Dock Container & Icons:** The dock shell is `rounded-full` (capsule). Internal dock icons are contained inside `rounded-full` tap targets (36px × 36px) that provide a smooth, circular highlight on hover.
+- **Navigation Pill Container:** The floating header shell is `rounded-full` (capsule) with `rounded-full` tap targets that provide a smooth sliding active indicator.
 - **Avatar:** Circle container (`rounded-full`) with a subtle 1px border ring.
 
 ## Components
@@ -234,11 +230,10 @@ The design system employs a dual shape language: structured rounded rectangles f
   - Right-aligned monospaced or muted date range.
   - Expandable nested description for achievements or technologies used.
 
-### Floating Dock Navigation
-- Persistent dock fixed at `bottom-6 left-1/2 -translate-x-1/2 z-50`.
-- Constructed with a blurred capsule container (`backdrop-blur-md border rounded-full px-3 py-2 flex items-center gap-1 shadow-lg`).
-- Contains icon-only triggers (Home, Notebook, GitHub, LinkedIn, X, Theme Toggle) with subtle hover scale and tooltip display.
-- Vertical divider line (`w-[1px] h-4 bg-zinc-200 dark:bg-zinc-800 mx-1`) separating internal navigation from external links and mode toggles.
+### Floating Pill Navigation
+- Persistent header fixed at `top-4 left-0 right-0 z-40`.
+- Constructed with a blurred capsule container (`backdrop-blur-md border rounded-full px-2.5 h-12 flex items-center justify-between`).
+- Contains section navigation links with a sliding active pill indicator, `⌘K` command menu trigger, animated sun/moon theme toggle, and contact shortcut.
 
 ### Tech Stack Chips
 - Compact, clickable or static pills with `border border-zinc-200 dark:border-zinc-800 rounded-full px-3 py-1 flex items-center gap-1.5`.

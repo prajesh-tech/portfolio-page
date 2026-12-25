@@ -6,7 +6,7 @@ A performance-optimized, accessible, developer portfolio built with semantic HTM
 
 ## 🚀 Architecture & Tech Stack
 
-* **Core Structure**: Semantic HTML5 with accessible landmarking (`<header>`, `<main id="main-content">`, `<section>`, `<nav>`, `<footer>`).
+* **Core Structure**: Semantic HTML5 with accessible landmarking (`<header>`, `<main id="main-content">`, `<section>`, `<nav>`).
 * **Styling & Design System**: Tailwind CSS v3 with custom design tokens, compiled at build-time with PostCSS and Autoprefixer minification.
 * **Typography & Icons**: Geist Sans, JetBrains Mono, and Google Material Symbols Outlined (served via optimized, preconnected Google Fonts requests).
 * **Interactive Visual Effects & Utilities**:
@@ -97,8 +97,14 @@ Access the application at `http://localhost:3000/`.
 
 ```
 portfolio/
+├── .github/
+│   └── workflows/
+│       └── static.yml         # GitHub Pages build & deploy workflow
 ├── .vscode/
 │   └── settings.json          # IDE lint configurations for Tailwind CSS
+├── assets/
+│   ├── effects.css            # Theme toggle, starfield, cursor, ripple, and card glow styles
+│   └── effects.js             # Interactive effects runtime
 ├── dist/
 │   └── output.css             # Compiled, minified production CSS bundle
 ├── src/

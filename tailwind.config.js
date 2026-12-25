@@ -17,7 +17,6 @@ module.exports = {
         "on-error": "#ffffff",
         "border-subtle-light": "#e4e4e7",
         "primary-container": "#1c1b1d",
-        "dock-bg-light": "rgba(255, 255, 255, 0.8)",
         "surface-card-light": "#ffffff",
         "surface-card-dark": "#121215",
         "on-tertiary-fixed": "#1f1a1a",
@@ -46,7 +45,6 @@ module.exports = {
         "tertiary-fixed": "#ebe0df",
         "surface-dim": "#dadadb",
         "text-primary-light": "#09090b",
-        "dock-bg-dark": "rgba(18, 18, 21, 0.8)",
         "primary-fixed": "#e5e1e4",
         "background": "#f9f9fa",
         "surface-tint": "#5f5e60",
@@ -76,7 +74,6 @@ module.exports = {
         full: "9999px"
       },
       spacing: {
-        "dock-offset-bottom": "1.5rem",
         "space-md": "1rem",
         "container-max": "42rem",
         "space-2xl": "3rem",

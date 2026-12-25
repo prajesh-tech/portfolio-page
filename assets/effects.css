@@ -1,0 +1,48 @@
+/* ---------- Animated theme toggle (sun <-> moon) ---------- */
+body{transition:background-color .55s cubic-bezier(.22,1,.36,1),color .55s cubic-bezier(.22,1,.36,1)}
+.theme-toggle{position:relative;overflow:hidden;transition:transform .2s cubic-bezier(.34,1.56,.64,1),background-color .3s}
+.theme-toggle:hover{transform:scale(1.08)}
+.theme-toggle:active{transform:scale(.92)}
+.theme-toggle svg{position:absolute;width:18px;height:18px;transition:opacity .45s ease,transform .55s cubic-bezier(.22,1,.36,1)}
+.theme-toggle .sun{color:#b45309;opacity:1}
+.theme-toggle .moon{color:#e0e7ff;opacity:0;transform:scale(.5) rotate(-60deg)}
+html.dark .theme-toggle .sun{opacity:0;transform:scale(.5) rotate(60deg)}
+html.dark .theme-toggle .moon{opacity:1;transform:none}
+#stars-layer{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0;transition:opacity .7s ease}
+html.dark #stars-layer{opacity:1}
+.star{position:absolute;border-radius:50%;background:#fff;animation:twinkle 3s infinite ease-in-out alternate}
+@keyframes twinkle{0%{opacity:.3;transform:scale(.9)}100%{opacity:.9;transform:scale(1.15)}}
+
+/* ---------- Smooth cursor ---------- */
+.sc{position:fixed;left:-12px;top:-12px;width:24px;height:24px;pointer-events:none;z-index:2147483000;will-change:transform;opacity:0;transition:opacity .2s}
+.sc.on{opacity:1}
+.sc svg{display:block;width:100%;height:100%;transition:transform .18s cubic-bezier(.34,1.56,.64,1)}
+.sc.hot svg{transform:scale(1.3)}
+.sc path{fill:#111;stroke:#fff;stroke-width:1.5;stroke-linejoin:round}
+html.dark .sc path{fill:#fff;stroke:#111}
+.sc-active,.sc-active *{cursor:none!important}
+.sc-active input,.sc-active textarea{cursor:text!important}
+
+/* ---------- Ripple ---------- */
+.rp-host{position:relative;overflow:hidden;isolation:isolate}
+.rp-wave{position:absolute;z-index:-1;border-radius:50%;background:currentColor;opacity:.28;transform:scale(0);pointer-events:none;animation:rp .6s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes rp{to{transform:scale(1);opacity:0}}
+
+/* ---------- Border glow (semantic tones; light uses 700-level hues, dark uses 400-level) ---------- */
+[data-glow]{--ge:30;--gc:25;--edge:0;--ang:45deg;position:relative;overflow:hidden}
+[data-glow=violet]{--g:#6d28d9}  /* AI & RAG */
+[data-glow=sky]{--g:#0369a1}     /* full-stack / data */
+[data-glow=emerald]{--g:#047857} /* current / available */
+[data-glow=amber]{--g:#b45309}   /* education & activities */
+html.dark [data-glow=violet]{--g:#a78bfa}
+html.dark [data-glow=sky]{--g:#38bdf8}
+html.dark [data-glow=emerald]{--g:#34d399}
+html.dark [data-glow=amber]{--g:#fbbf24}
+.bg-ring,.bg-halo{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:4;
+  background:conic-gradient(from calc(var(--ang) - var(--gc)*1deg),transparent 0deg,var(--g) calc(var(--gc)*1deg),transparent calc(var(--gc)*2deg),transparent 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask-composite:exclude;
+  transition:opacity .25s ease}
+.bg-ring{padding:1.5px;opacity:clamp(0,calc((var(--edge) - var(--ge)) / (100 - var(--ge))),1)}
+.bg-halo{padding:10px;filter:blur(12px);opacity:calc(clamp(0,calc((var(--edge) - var(--ge)) / (100 - var(--ge))),1) * .55)}
+@media (prefers-reduced-motion:reduce){.star,.rp-wave{animation:none}.bg-ring,.bg-halo,.theme-toggle svg,body{transition:none}}

@@ -8,20 +8,20 @@
   <title>K. Prajesh Kumar — AI Engineer &amp; ML Systems Portfolio</title>
   <meta name="description" content="Portfolio of K. Prajesh Kumar, AI Engineer specializing in production RAG pipelines, offline CPU inference with Ollama &amp; Llama.cpp, and low-latency full-stack interfaces."/>
   <meta name="robots" content="index, follow"/>
-  <link rel="canonical" href="https://prajesh-tech.github.io/portfolio/"/>
+  <link rel="canonical" href="https://prajesh-tech.github.io/portfolio-page/"/>
   
   <!-- Open Graph / Social Sharing Metadata -->
   <meta property="og:type" content="website"/>
-  <meta property="og:url" content="https://prajesh-tech.github.io/portfolio/"/>
+  <meta property="og:url" content="https://prajesh-tech.github.io/portfolio-page/"/>
   <meta property="og:title" content="K. Prajesh Kumar — AI Engineer Portfolio"/>
   <meta property="og:description" content="AI Engineer building production RAG systems, offline-first LLM applications, and low-latency full-stack interfaces."/>
-  <meta property="og:image" content="https://prajesh-tech.github.io/portfolio/screen.png"/>
+  <meta property="og:image" content="https://prajesh-tech.github.io/portfolio-page/screen.png"/>
   
   <!-- Twitter Card Metadata -->
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:title" content="K. Prajesh Kumar — AI Engineer Portfolio"/>
   <meta name="twitter:description" content="AI Engineer building production RAG systems, offline-first LLM applications, and low-latency full-stack interfaces."/>
-  <meta name="twitter:image" content="https://prajesh-tech.github.io/portfolio/screen.png"/>
+  <meta name="twitter:image" content="https://prajesh-tech.github.io/portfolio-page/screen.png"/>
 
   <!-- Favicon -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>"/>
@@ -31,11 +31,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 
   <!-- Material Symbols & Typography (Single Merged & Optimized Font Request) -->
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;icon_names=account_balance,build,business_center,calendar_today,car_repair,check,check_circle,code,connect_without_contact,content_copy,dark_mode,description,fact_check,groups,home,location_on,lock,mail,person,psychology,schedule,school,search,smart_toy,terminal,travel_explore,work&amp;display=swap" rel="stylesheet"/>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=JetBrains+Mono:wght@100..900&amp;display=swap" rel="stylesheet"/>
 
   <!-- Compiled Production Tailwind & Design System Stylesheet -->
   <link href="./dist/output.css" rel="stylesheet"/>
+  <link href="./assets/effects.css" rel="stylesheet"/>
 
   <!-- Prevent Theme Flash (FOUC) -->
   <script>
@@ -92,9 +93,9 @@
           <span>⌘K</span>
         </button>
         <!-- Dark / Light Theme Toggle Button -->
-        <button aria-label="Toggle theme" class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant dark:text-text-muted-dark hover:text-on-surface dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500" id="theme-toggle-btn" type="button">
-          <span aria-hidden="true" class="material-symbols-outlined text-[18px] dark:hidden">dark_mode</span>
-          <span aria-hidden="true" class="material-symbols-outlined text-[18px] hidden dark:inline">light_mode</span>
+        <button aria-label="Toggle theme" aria-pressed="false" class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant dark:text-text-muted-dark hover:text-on-surface dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 theme-toggle" id="theme-toggle-btn" type="button">
+          <svg aria-hidden="true" class="sun" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></g></svg>
+          <svg aria-hidden="true" class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
         </button>
         <!-- Profile indicator -->
         <a aria-label="Contact Prajesh" class="w-7 h-7 rounded-full bg-primary dark:bg-white flex items-center justify-center cursor-pointer transition-transform hover:scale-105 active:scale-95 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500" href="#contact">
@@ -125,11 +126,11 @@
                 Hi, I'm Prajesh <span class="inline-block hover:rotate-12 transition-transform cursor-default">👋</span>
               </h1>
               <p class="blur-fade-init font-headline-item text-headline-item text-on-surface-variant dark:text-[#a1a1aa] font-medium max-w-xl" style="animation-delay: 240ms;">
-                K. Prajesh Kumar — AI Engineer building production RAG systems and offline-first LLM applications.
+                K. Prajesh Kumar — AI Engineer building offline-capable LLM applications, retrieval systems and the full-stack interfaces around them.
               </p>
             </div>
             <p class="blur-fade-init font-body-md text-body-md text-on-surface-variant dark:text-[#a1a1aa] leading-relaxed max-w-xl" style="animation-delay: 330ms;">
-              AI Engineering undergraduate who ships working software, not just coursework — deployed projects spanning RAG pipelines, offline CPU inference, and full-stack web applications. Currently an AI Trainee at <strong class="font-semibold text-on-surface dark:text-white">Viswam AI</strong>.
+              AI Engineering undergraduate at IFHE, Hyderabad, and AI Trainee (internship) at <strong class="font-semibold text-on-surface dark:text-white">Viswam AI</strong>. I design retrieval-augmented generation pipelines, run language models locally on CPU, and build React and FastAPI applications that move from prototype to public deployment.
             </p>
             <!-- Micro Quick Actions -->
             <div class="blur-fade-init flex flex-wrap items-center gap-2 pt-2" style="animation-delay: 420ms;">
@@ -160,7 +161,7 @@
             <h2 class="section-pill-capsule">About</h2>
           </div>
           <p class="font-body-md text-body-md text-on-surface-variant dark:text-[#a1a1aa] leading-relaxed">
-            I specialize in pragmatic, latency-conscious AI: building software that runs reliably under real constraints — offline CPU inference, localized language models, tightly tuned vector retrieval via <span class="font-medium text-on-surface dark:text-white">FAISS</span> &amp; <span class="font-medium text-on-surface dark:text-white">ChromaDB</span>, and responsive full-stack interfaces powered by <span class="font-medium text-on-surface dark:text-white">FastAPI</span> and <span class="font-medium text-on-surface dark:text-white">React</span>. My goal is simple: deliver deterministic, secure intelligence into products without exorbitant cloud overhead.
+            I build AI systems that perform under real constraints: no GPU, no internet connection, sensitive data. The <span class="font-medium text-on-surface dark:text-white">Offline Resume Parser</span> runs entirely on a CPU so that resumes never leave the user's machine. <span class="font-medium text-on-surface dark:text-white">Civic Truth</span> makes legislation searchable in plain language. <span class="font-medium text-on-surface dark:text-white">BloomLens</span> classifies examination questions by cognitive level and explains each decision. I work in Python and FastAPI for models and APIs, React and TypeScript for interfaces, and Docker with CI/CD for delivery. I am seeking an AI or full-stack internship in which I can own features from design to release.
           </p>
         </section>
 
@@ -170,7 +171,7 @@
             <div>
               <h2 class="section-pill-capsule">Work Experience</h2>
             </div>
-            <span class="font-label-code text-label-code text-on-surface-variant dark:text-text-muted-dark">Production • Shipping</span>
+            <span class="font-label-code text-label-code text-on-surface-variant dark:text-text-muted-dark">Current role</span>
           </div>
           <!-- Experience Item (SpotlightCard + GlareHover) -->
           <div class="reveal-on-scroll spotlight-card glare-hover-container relative bg-surface-container-lowest/90 dark:bg-[#121215]/90 backdrop-blur-sm rounded-xl p-5 sm:p-6 shadow-sm hover:shadow-md border border-black/5 dark:border-white/10 transition-shadow" data-glare-angle="-30" data-glare-color="#ffffff" data-glare-hover="" data-glare-opacity="0.25" data-glare-size="340" data-glare-transition="800" data-spotlight-card="">
@@ -187,34 +188,30 @@
                       <span class="text-on-surface-variant dark:text-text-muted-dark font-normal">•</span>
                       <span class="text-on-surface dark:text-white font-medium">Viswam AI</span>
                     </h3>
-                    <p class="font-body-sm text-body-sm text-on-surface-variant dark:text-text-muted-dark">Generative AI Product Team</p>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant dark:text-text-muted-dark">Generative AI Product Team • Internship (unpaid)</p>
                   </div>
                   <div class="inline-flex items-center gap-1 font-label-code text-label-code text-on-surface-variant dark:text-text-muted-dark bg-surface-container dark:bg-[#1b1b22] px-2.5 py-1 rounded-full w-fit">
                     <span aria-hidden="true" class="material-symbols-outlined text-[13px]">calendar_today</span>
-                    <span>May 2026 – Present</span>
+                    <span>May 2026 – July 2026</span>
                   </div>
                 </div>
                 <!-- Bullet Points -->
                 <ul class="space-y-2 pt-1 font-body-sm text-body-sm text-on-surface-variant dark:text-[#a1a1aa]">
                   <li class="flex items-start gap-2">
                     <span aria-hidden="true" class="material-symbols-outlined text-[16px] text-primary dark:text-sky-400 shrink-0 mt-0.5">check_circle</span>
-                    <span><strong class="font-medium text-on-surface dark:text-white">Full-Stack AI Interfaces:</strong> Built and shipped web apps with React, Vite, and FastAPI connecting Python inference services to responsive internal UIs in high-tempo sprint cycles.</span>
+                    <span><strong class="font-medium text-on-surface dark:text-white">Full-Stack AI Interfaces:</strong> Built React, Vite and FastAPI applications that connect Python inference services to web interfaces used by the team.</span>
                   </li>
                   <li class="flex items-start gap-2">
                     <span aria-hidden="true" class="material-symbols-outlined text-[16px] text-primary dark:text-sky-400 shrink-0 mt-0.5">check_circle</span>
-                    <span><strong class="font-medium text-on-surface dark:text-white">Custom RAG Architecture:</strong> Engineered end-to-end document search and QA pipelines, owning chunking strategies, embedding generation, and semantic top-k retrieval.</span>
+                    <span><strong class="font-medium text-on-surface dark:text-white">RAG Pipelines:</strong> Developed document search and question-answering pipelines covering chunking, embedding generation and semantic retrieval.</span>
                   </li>
                   <li class="flex items-start gap-2">
                     <span aria-hidden="true" class="material-symbols-outlined text-[16px] text-primary dark:text-sky-400 shrink-0 mt-0.5">check_circle</span>
-                    <span><strong class="font-medium text-on-surface dark:text-white">Offline-First Inference:</strong> Deployed localized LLMs running on CPU, ensuring zero cloud API latency or leakage for confidential workflows.</span>
+                    <span><strong class="font-medium text-on-surface dark:text-white">Offline Inference:</strong> Ran local LLMs on CPU with Ollama and Llama.cpp, so sensitive documents are processed without cloud APIs.</span>
                   </li>
                   <li class="flex items-start gap-2">
                     <span aria-hidden="true" class="material-symbols-outlined text-[16px] text-primary dark:text-sky-400 shrink-0 mt-0.5">check_circle</span>
-                    <span><strong class="font-medium text-on-surface dark:text-white">ASR Adaptation:</strong> Preprocessed audio and adapted speech recognition models on the Mozilla Common Voice dataset using Hugging Face Transformers.</span>
-                  </li>
-                  <li class="flex items-start gap-2">
-                    <span aria-hidden="true" class="material-symbols-outlined text-[16px] text-primary dark:text-sky-400 shrink-0 mt-0.5">check_circle</span>
-                    <span><strong class="font-medium text-on-surface dark:text-white">Containerization &amp; CI/CD:</strong> Packaged inference microservices with Docker, automated testing with GitLab CI/CD, and deployed publicly onto Hugging Face Spaces.</span>
+                    <span><strong class="font-medium text-on-surface dark:text-white">Delivery &amp; Speech Models:</strong> Containerized services with Docker, configured GitLab CI/CD and deployed applications to Hugging Face Spaces. Completed a guided Whisper fine-tuning workflow on Mozilla Common Voice.</span>
                   </li>
                 </ul>
                 <!-- Tags -->
@@ -330,35 +327,43 @@
               </div>
             </div>
 
-            <!-- Project 3: Uncover Truth -->
-            <div class="project-card reveal-on-scroll spotlight-card glare-hover-container group flex flex-col justify-between bg-surface-container-lowest/90 dark:bg-[#121215]/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-sm hover:shadow-md border border-black/5 dark:border-white/10 transition-all" data-category="fullstack" data-glare-angle="-30" data-glare-color="#ffffff" data-glare-hover="" data-glare-opacity="0.25" data-glare-size="340" data-glare-transition="800" data-spotlight-card="">
+            <!-- Project 3: BloomLens -->
+            <div class="project-card reveal-on-scroll spotlight-card glare-hover-container group flex flex-col justify-between bg-surface-container-lowest/90 dark:bg-[#121215]/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-sm hover:shadow-md border border-black/5 dark:border-white/10 transition-all" data-category="ai fullstack" data-glare-angle="-30" data-glare-color="#ffffff" data-glare-hover="" data-glare-opacity="0.25" data-glare-size="340" data-glare-transition="800" data-spotlight-card="">
               <div class="p-5 space-y-3 relative z-10">
                 <div class="flex items-center justify-between">
                   <div class="w-8 h-8 rounded-lg bg-surface-container dark:bg-[#1b1b22] flex items-center justify-center">
-                    <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface dark:text-white">extension</span>
+                    <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface dark:text-white">psychology</span>
                   </div>
-                  <span class="font-label-code text-[11px] text-on-surface-variant dark:text-text-muted-dark bg-surface-container dark:bg-[#1b1b22] px-2 py-0.5 rounded">Dockerized</span>
+                  <span class="font-label-code text-[11px] text-on-surface-variant dark:text-text-muted-dark bg-surface-container dark:bg-[#1b1b22] px-2 py-0.5 rounded">Document Intelligence</span>
                 </div>
                 <div class="space-y-1">
                   <h3 class="font-headline-item text-headline-item text-on-surface dark:text-white group-hover:text-primary dark:group-hover:text-sky-400 transition-colors">
-                    Uncover Truth
+                    BloomLens
                   </h3>
                   <p class="font-body-sm text-body-sm text-on-surface-variant dark:text-[#a1a1aa] line-clamp-3 leading-relaxed">
-                    Logic-puzzle web application engineered for cross-platform play, featuring state synchronization, i18n localization, and automated multi-stage Docker builds.
+                    Reads past exam papers (PDF, DOCX, scans), classifies every question by Bloom's level L1–L6 with explainable scoring, and flags repeated questions across years.
                   </p>
                 </div>
                 <!-- Tags -->
                 <div class="flex flex-wrap gap-1.5 pt-1">
+                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[10px] font-medium">Python</span>
+                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[10px] font-medium">FastAPI</span>
                   <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[10px] font-medium">React</span>
-                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[10px] font-medium">Express.js</span>
-                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[10px] font-medium">Docker</span>
+                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[10px] font-medium">TypeScript</span>
+                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[10px] font-medium">PaddleOCR</span>
+                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[10px] font-medium">FAISS</span>
+                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[10px] font-medium">Gemini</span>
                 </div>
               </div>
               <div class="px-5 pb-4 pt-2 flex items-center gap-2 relative z-10">
-                <a class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-surface-container dark:bg-[#1b1b22] hover:bg-surface-container-high dark:hover:bg-[#252530] text-on-surface dark:text-white font-label-badge text-label-badge transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500" href="https://github.com/prajesh-tech/Uncover-Truth" rel="noreferrer" target="_blank">
+                <a class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-surface-container dark:bg-[#1b1b22] hover:bg-surface-container-high dark:hover:bg-[#252530] text-on-surface dark:text-white font-label-badge text-label-badge transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500" href="https://github.com/prajesh-tech/Bloom-Lens" rel="noreferrer" target="_blank">
                   <span aria-hidden="true" class="material-symbols-outlined text-[13px]">code</span>
                   <span>Source</span>
                 </a>
+                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-surface-container dark:bg-[#1b1b22] text-on-surface-variant dark:text-text-muted-dark font-label-badge text-label-badge">
+                  <span aria-hidden="true" class="material-symbols-outlined text-[13px]">fact_check</span>
+                  <span>Explainable AI</span>
+                </span>
               </div>
             </div>
 
@@ -376,15 +381,14 @@
                     Auto Repair Hub
                   </h3>
                   <p class="font-body-sm text-body-sm text-on-surface-variant dark:text-[#a1a1aa] line-clamp-3 leading-relaxed">
-                    Relational database engine and full automotive service management system supporting automated maintenance scheduling, real-time ticket tracking, technician role assignment, and inventory sync.
+                    Auto repair shop management system built on a normalized MySQL schema for customers, service records and inventory, with a Node/Express API and web frontend.
                   </p>
                 </div>
                 <!-- Tags -->
                 <div class="flex flex-wrap gap-1.5 pt-1">
                   <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[10px] font-medium">MySQL</span>
-                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[10px] font-medium">Relational Database Engine</span>
-                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[10px] font-medium">FastAPI</span>
-                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[10px] font-medium">React</span>
+                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[10px] font-medium">Node.js</span>
+                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[10px] font-medium">Express</span>
                 </div>
               </div>
               <div class="px-5 pb-4 pt-2 flex items-center gap-2 relative z-10">
@@ -532,13 +536,13 @@
               <span aria-hidden="true" class="material-symbols-outlined text-[16px]">mail</span>
               <span>prajeshkaniganti@gmail.com</span>
             </button>
-            <button class="copy-contact-btn inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container dark:bg-[#1b1b22] hover:bg-surface-container-high dark:hover:bg-[#252530] text-on-surface dark:text-white font-label-badge text-label-badge transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 cursor-pointer" data-copy="+917893331291" data-type="Phone number" type="button" aria-label="Copy phone number">
-              <span aria-hidden="true" class="material-symbols-outlined text-[16px]">call</span>
-              <span>+91 7893331291</span>
-            </button>
             <a class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container dark:bg-[#1b1b22] hover:bg-surface-container-high dark:hover:bg-[#252530] text-on-surface dark:text-white font-label-badge text-label-badge transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500" href="https://github.com/prajesh-tech" rel="noreferrer" target="_blank">
               <span aria-hidden="true" class="material-symbols-outlined text-[16px]">code</span>
               <span>GitHub</span>
+            </a>
+            <a class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container dark:bg-[#1b1b22] hover:bg-surface-container-high dark:hover:bg-[#252530] text-on-surface dark:text-white font-label-badge text-label-badge transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500" href="https://www.linkedin.com/in/prajesh-kaniganti-20453538a" rel="noreferrer" target="_blank">
+              <span aria-hidden="true" class="material-symbols-outlined text-[16px]">work</span>
+              <span>LinkedIn</span>
             </a>
           </div>
         </section>
@@ -1025,7 +1029,7 @@
 
         projectCards.forEach(card => {
           const category = card.dataset.category;
-          if (filter === 'all' || category === filter) {
+          if (filter === 'all' || (category || '').split(' ').includes(filter)) {
             card.style.display = 'flex';
             card.style.opacity = '1';
             card.style.transform = 'scale(1)';
@@ -1075,7 +1079,7 @@
             if (icon) icon.textContent = originalIcon;
           }, 1800);
         } catch (err) {
-          showToast(`Copied: ${text}`);
+          showToast('Couldn\'t copy — please copy it manually');
         }
       });
     });
@@ -1154,9 +1158,6 @@
       } else if (cmd === 'copy-email') {
         try { await navigator.clipboard.writeText('prajeshkaniganti@gmail.com'); } catch(e) {}
         showToast('Copied email to clipboard!');
-      } else if (cmd === 'copy-phone') {
-        try { await navigator.clipboard.writeText('+917893331291'); } catch(e) {}
-        showToast('Copied phone number to clipboard!');
       } else if (cmd === 'toggle-theme') {
         const topToggle = document.getElementById('theme-toggle-btn');
         if (topToggle) topToggle.click();
@@ -1287,6 +1288,8 @@
   })();
   </script>
 
+  <script src="./assets/effects.js" defer></script>
+
   <!-- Interactive Feedback Toast Notification -->
   <div id="toast-notification" class="flex items-center gap-2 px-4 py-2.5 rounded-full bg-neutral-900/90 dark:bg-white text-white dark:text-black shadow-2xl border border-white/10 dark:border-black/10 font-label-badge text-xs" role="alert" aria-live="polite">
     <span aria-hidden="true" class="material-symbols-outlined text-[16px] text-emerald-400 dark:text-emerald-600">check_circle</span>
@@ -1366,13 +1369,6 @@
           </span>
           <span class="font-label-code text-[11px] text-on-surface-variant dark:text-text-muted-dark">Clipboard</span>
         </button>
-        <button type="button" data-cmd="copy-phone" class="cmd-item w-full flex items-center justify-between px-3 py-2 rounded-xl text-left hover:bg-black/5 dark:hover:bg-white/10 text-on-surface dark:text-white text-sm transition-colors cursor-pointer group">
-          <span class="flex items-center gap-2.5">
-            <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface-variant dark:text-text-muted-dark group-hover:text-primary dark:group-hover:text-white">call</span>
-            <span>Copy Phone Number</span>
-          </span>
-          <span class="font-label-code text-[11px] text-on-surface-variant dark:text-text-muted-dark">Clipboard</span>
-        </button>
         <button type="button" data-cmd="toggle-theme" class="cmd-item w-full flex items-center justify-between px-3 py-2 rounded-xl text-left hover:bg-black/5 dark:hover:bg-white/10 text-on-surface dark:text-white text-sm transition-colors cursor-pointer group">
           <span class="flex items-center gap-2.5">
             <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface-variant dark:text-text-muted-dark group-hover:text-primary dark:group-hover:text-white">dark_mode</span>
@@ -1387,7 +1383,7 @@
           </span>
           <span class="font-label-code text-[11px] text-on-surface-variant dark:text-text-muted-dark">↗</span>
         </button>
-        <button type="button" data-cmd="open-link" data-url="https://linkedin.com/in/prajesh-kaniganti" class="cmd-item w-full flex items-center justify-between px-3 py-2 rounded-xl text-left hover:bg-black/5 dark:hover:bg-white/10 text-on-surface dark:text-white text-sm transition-colors cursor-pointer group">
+        <button type="button" data-cmd="open-link" data-url="https://www.linkedin.com/in/prajesh-kaniganti-20453538a" class="cmd-item w-full flex items-center justify-between px-3 py-2 rounded-xl text-left hover:bg-black/5 dark:hover:bg-white/10 text-on-surface dark:text-white text-sm transition-colors cursor-pointer group">
           <span class="flex items-center gap-2.5">
             <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface-variant dark:text-text-muted-dark group-hover:text-primary dark:group-hover:text-white">connect_without_contact</span>
             <span>Open LinkedIn Profile</span>
