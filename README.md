@@ -6,7 +6,7 @@ A performance-optimized, accessible, developer portfolio built with semantic HTM
 
 ## 🚀 Architecture & Tech Stack
 
-* **Core Structure**: Semantic HTML5 with accessible landmarking (`<header>`, `<main id="main-content">`, `<section>`, `<nav>`).
+* **Core Structure**: Semantic HTML5 with accessible landmarking (`<header>`, `<main id="main-content">`, `<section>`, `<nav>`, `<footer>`).
 * **Styling & Design System**: Tailwind CSS v3 with custom design tokens, compiled at build-time with PostCSS and Autoprefixer minification.
 * **Typography & Icons**: Geist Sans, JetBrains Mono, and Google Material Symbols Outlined (served via optimized, preconnected Google Fonts requests).
 * **Interactive Visual Effects & Utilities**:
@@ -15,7 +15,8 @@ A performance-optimized, accessible, developer portfolio built with semantic HTM
   * **`<GlareHover />`**: Angled glare sweep reflection with `requestAnimationFrame` pointer tracking across all project cards.
   * **`<PillNav />`**: Floating glassmorphic header with animated sliding indicator.
   * **`⌘K` / `Ctrl+K` Command Palette**: Fast keyboard-navigable modal for quick section jumps, clipboard copy actions, and theme toggle.
-  * **Interactive Project Category Filtering**: Smooth client-side filtering between AI/RAG systems and Full-Stack applications.
+  * **Interactive Project Category Filtering**: Smooth client-side filtering between AI/RAG systems and Full-Stack applications with roving-tabindex arrow-key navigation.
+  * **Resume & Quick Navigation**: Direct PDF resume download (`assets/Prajesh_Kumar_Resume.pdf`), copy-to-clipboard contact toast, and floating back-to-top button.
 
 ---
 
@@ -51,7 +52,7 @@ A performance-optimized, accessible, developer portfolio built with semantic HTM
 
 2. **Resource Preconnection & Font Merging**:
    * `<link rel="preconnect">` for `fonts.googleapis.com` and `fonts.gstatic.com`.
-   * Merged font requests for Geist, JetBrains Mono, and Material Symbols into optimized stylesheet calls.
+   * Merged font requests for Geist and JetBrains Mono, plus `Material Symbols Outlined` subsetted via `&icon_names=` to load only rendered icons.
 
 3. **Background & Idle Throttling**:
    * Canvas animations automatically sleep via idle timeouts when the cursor is still and pause via the Page Visibility API (`visibilitychange` / `document.hidden`) when tabs are backgrounded.
@@ -104,13 +105,13 @@ portfolio/
 │   └── settings.json          # IDE lint configurations for Tailwind CSS
 ├── assets/
 │   ├── effects.css            # Theme toggle, starfield, cursor, ripple, and card glow styles
-│   └── effects.js             # Interactive effects runtime
+│   ├── effects.js             # Interactive effects runtime
+│   └── Prajesh_Kumar_Resume.pdf # Downloadable resume PDF
 ├── dist/
 │   └── output.css             # Compiled, minified production CSS bundle
 ├── src/
 │   └── input.css              # Source Tailwind & design system styles
 ├── index.html                 # Main portfolio entry HTML file
-├── code.html                  # Legacy entry redirect to index.html
 ├── package.json               # Project manifest & build scripts
 ├── postcss.config.js          # PostCSS configuration
 ├── tailwind.config.js         # Tailwind configuration & custom design tokens
