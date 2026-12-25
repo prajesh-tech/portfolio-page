@@ -2,26 +2,26 @@
 <html class="scroll-smooth" lang="en">
 <head>
   <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta name="theme-color" content="#ffffff" id="theme-color"/>
+  <noscript><style>.blur-fade-init{animation:none!important;opacity:1!important;filter:none!important}</style></noscript>
+  <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
   
   <!-- Primary Document Metadata -->
   <title>K. Prajesh Kumar — AI Engineer &amp; ML Systems Portfolio</title>
   <meta name="description" content="Portfolio of K. Prajesh Kumar, AI Engineer specializing in production RAG pipelines, offline CPU inference with Ollama &amp; Llama.cpp, and low-latency full-stack interfaces."/>
   <meta name="robots" content="index, follow"/>
-  <link rel="canonical" href="https://prajesh-tech.github.io/portfolio/"/>
+  <link rel="canonical" href="https://prajesh-tech.github.io/portfolio-page/"/>
   
   <!-- Open Graph / Social Sharing Metadata -->
   <meta property="og:type" content="website"/>
-  <meta property="og:url" content="https://prajesh-tech.github.io/portfolio/"/>
+  <meta property="og:url" content="https://prajesh-tech.github.io/portfolio-page/"/>
   <meta property="og:title" content="K. Prajesh Kumar — AI Engineer Portfolio"/>
   <meta property="og:description" content="AI Engineer building production RAG systems, offline-first LLM applications, and low-latency full-stack interfaces."/>
-  <meta property="og:image" content="https://prajesh-tech.github.io/portfolio/screen.png"/>
   
   <!-- Twitter Card Metadata -->
-  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:card" content="summary"/>
   <meta name="twitter:title" content="K. Prajesh Kumar — AI Engineer Portfolio"/>
   <meta name="twitter:description" content="AI Engineer building production RAG systems, offline-first LLM applications, and low-latency full-stack interfaces."/>
-  <meta name="twitter:image" content="https://prajesh-tech.github.io/portfolio/screen.png"/>
 
   <!-- Favicon -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>"/>
@@ -31,22 +31,24 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 
   <!-- Material Symbols & Typography (Single Merged & Optimized Font Request) -->
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&amp;icon_names=account_balance,arrow_upward,build,business_center,calendar_today,car_repair,check,check_circle,code,connect_without_contact,content_copy,dark_mode,description,download,fact_check,folder_open,groups,home,location_on,lock,mail,person,psychology,schedule,school,search,smart_toy,terminal,travel_explore,work&amp;display=block" rel="stylesheet"/>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=JetBrains+Mono:wght@100..900&amp;display=swap" rel="stylesheet"/>
 
   <!-- Compiled Production Tailwind & Design System Stylesheet -->
   <link href="./dist/output.css" rel="stylesheet"/>
+  <link href="./assets/effects.css" rel="stylesheet"/>
 
   <!-- Prevent Theme Flash (FOUC) -->
   <script>
     (function() {
-      const storedTheme = localStorage.getItem('prajesh_theme');
+      let storedTheme = null; try { storedTheme = localStorage.getItem('prajesh_theme'); } catch (e) {}
       const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
       if (storedTheme === 'dark' || (!storedTheme && prefersDark)) {
         document.documentElement.classList.add('dark');
       } else {
         document.documentElement.classList.remove('dark');
       }
+      var m=document.getElementById('theme-color'); if(m) m.content=document.documentElement.classList.contains('dark')?'#09090b':'#ffffff';
     })();
   </script>
 </head>
@@ -64,37 +66,37 @@
     <div class="pill-nav-container pointer-events-auto max-w-[680px] w-full h-12 rounded-full px-2 sm:px-2.5 flex items-center justify-between transition-all duration-300">
       <!-- Brand / Monogram pill -->
       <a class="flex items-center gap-2 pl-1.5 pr-1.5 sm:pr-2 py-1 rounded-full group cursor-pointer shrink-0" href="#home" aria-label="Prajesh Kumar - Home">
-        <div class="w-7 h-7 rounded-full bg-primary dark:bg-white text-on-primary dark:text-black flex items-center justify-center font-bold text-[11px] shadow-sm tracking-tight transition-transform group-hover:scale-105">
+        <div class="w-7 h-7 rounded-full bg-primary dark:bg-white text-on-primary dark:text-black flex items-center justify-center font-bold text-[12px] shadow-sm tracking-tight transition-transform group-hover:scale-105">
           PK
         </div>
         <div class="hidden sm:flex flex-col leading-tight">
           <span class="font-headline-item text-[12px] font-semibold text-on-surface dark:text-white">Prajesh</span>
-          <span class="font-label-code text-[9px] text-on-surface-variant dark:text-text-muted-dark tracking-wider">AI • ML</span>
+          <span class="font-label-code text-[12px] text-on-surface-variant dark:text-text-muted-dark tracking-wider">AI • ML</span>
         </div>
       </a>
       
       <!-- Interactive Sliding Pill Links -->
       <nav aria-label="Main Navigation" class="relative flex items-center gap-0.5 sm:gap-1 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden shrink min-w-0 mx-1" id="pill-nav-links">
         <div class="pill-active-bg opacity-0" id="pill-sliding-bg"></div>
-        <a class="pill-link relative z-10 px-2 sm:px-3 py-1 text-[11px] sm:text-[13px] font-medium text-on-surface-variant dark:text-text-muted-dark hover:text-on-surface dark:hover:text-white transition-colors cursor-pointer shrink-0" data-path="home" href="#home">Home</a>
-        <a class="pill-link relative z-10 px-2 sm:px-3 py-1 text-[11px] sm:text-[13px] font-medium text-on-surface-variant dark:text-text-muted-dark hover:text-on-surface dark:hover:text-white transition-colors cursor-pointer shrink-0" data-path="about" href="#about">About</a>
-        <a class="pill-link relative z-10 px-2 sm:px-3 py-1 text-[11px] sm:text-[13px] font-medium text-on-surface-variant dark:text-text-muted-dark hover:text-on-surface dark:hover:text-white transition-colors cursor-pointer shrink-0" data-path="experience" href="#experience">Experience</a>
-        <a class="pill-link relative z-10 px-2 sm:px-3 py-1 text-[11px] sm:text-[13px] font-medium text-on-surface-variant dark:text-text-muted-dark hover:text-on-surface dark:hover:text-white transition-colors cursor-pointer shrink-0" data-path="projects" href="#projects">Projects</a>
-        <a class="pill-link relative z-10 px-2 sm:px-3 py-1 text-[11px] sm:text-[13px] font-medium text-on-surface-variant dark:text-text-muted-dark hover:text-on-surface dark:hover:text-white transition-colors cursor-pointer shrink-0" data-path="skills" href="#skills">Skills</a>
-        <a class="pill-link relative z-10 px-2 sm:px-3 py-1 text-[11px] sm:text-[13px] font-medium text-on-surface-variant dark:text-text-muted-dark hover:text-on-surface dark:hover:text-white transition-colors cursor-pointer shrink-0" data-path="education" href="#education">Education</a>
-        <a class="pill-link relative z-10 px-2 sm:px-3 py-1 text-[11px] sm:text-[13px] font-medium text-on-surface-variant dark:text-text-muted-dark hover:text-on-surface dark:hover:text-white transition-colors cursor-pointer shrink-0" data-path="contact" href="#contact">Contact</a>
+        <a class="pill-link relative z-10 px-2 sm:px-3 py-1 text-[12px] sm:text-[13px] font-medium text-on-surface-variant dark:text-text-muted-dark hover:text-on-surface dark:hover:text-white transition-colors cursor-pointer shrink-0" data-path="home" href="#home">Home</a>
+        <a class="pill-link relative z-10 px-2 sm:px-3 py-1 text-[12px] sm:text-[13px] font-medium text-on-surface-variant dark:text-text-muted-dark hover:text-on-surface dark:hover:text-white transition-colors cursor-pointer shrink-0" data-path="about" href="#about">About</a>
+        <a class="pill-link relative z-10 px-2 sm:px-3 py-1 text-[12px] sm:text-[13px] font-medium text-on-surface-variant dark:text-text-muted-dark hover:text-on-surface dark:hover:text-white transition-colors cursor-pointer shrink-0" data-path="experience" href="#experience">Experience</a>
+        <a class="pill-link relative z-10 px-2 sm:px-3 py-1 text-[12px] sm:text-[13px] font-medium text-on-surface-variant dark:text-text-muted-dark hover:text-on-surface dark:hover:text-white transition-colors cursor-pointer shrink-0" data-path="projects" href="#projects">Projects</a>
+        <a class="pill-link relative z-10 px-2 sm:px-3 py-1 text-[12px] sm:text-[13px] font-medium text-on-surface-variant dark:text-text-muted-dark hover:text-on-surface dark:hover:text-white transition-colors cursor-pointer shrink-0" data-path="skills" href="#skills">Skills</a>
+        <a class="pill-link relative z-10 px-2 sm:px-3 py-1 text-[12px] sm:text-[13px] font-medium text-on-surface-variant dark:text-text-muted-dark hover:text-on-surface dark:hover:text-white transition-colors cursor-pointer shrink-0" data-path="education" href="#education">Education</a>
+        <a class="pill-link relative z-10 px-2 sm:px-3 py-1 text-[12px] sm:text-[13px] font-medium text-on-surface-variant dark:text-text-muted-dark hover:text-on-surface dark:hover:text-white transition-colors cursor-pointer shrink-0" data-path="contact" href="#contact">Contact</a>
       </nav>
 
       <!-- Header Actions (⌘K Menu + Theme Toggle + Contact) -->
       <div class="flex items-center gap-1.5 pr-0.5 shrink-0">
         <!-- ⌘K Command Palette Trigger Button -->
-        <button aria-label="Open command menu (⌘K)" class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container dark:bg-[#18181e] hover:bg-surface-container-high dark:hover:bg-[#252530] text-on-surface-variant dark:text-text-muted-dark hover:text-on-surface dark:hover:text-white border border-black/5 dark:border-white/10 text-[11px] font-label-code transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500" id="cmd-k-trigger" type="button">
+        <button aria-label="Open command menu (⌘K)" class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container dark:bg-[#18181e] hover:bg-surface-container-high dark:hover:bg-[#252530] text-on-surface-variant dark:text-text-muted-dark hover:text-on-surface dark:hover:text-white border border-black/5 dark:border-white/10 text-[12px] font-label-code transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500" id="cmd-k-trigger" type="button">
           <span>⌘K</span>
         </button>
         <!-- Dark / Light Theme Toggle Button -->
-        <button aria-label="Toggle theme" class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant dark:text-text-muted-dark hover:text-on-surface dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500" id="theme-toggle-btn" type="button">
-          <span aria-hidden="true" class="material-symbols-outlined text-[18px] dark:hidden">dark_mode</span>
-          <span aria-hidden="true" class="material-symbols-outlined text-[18px] hidden dark:inline">light_mode</span>
+        <button aria-label="Toggle theme" aria-pressed="false" class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant dark:text-text-muted-dark hover:text-on-surface dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 theme-toggle" id="theme-toggle-btn" type="button">
+          <svg aria-hidden="true" class="sun" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></g></svg>
+          <svg aria-hidden="true" class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
         </button>
         <!-- Profile indicator -->
         <a aria-label="Contact Prajesh" class="w-7 h-7 rounded-full bg-primary dark:bg-white flex items-center justify-center cursor-pointer transition-transform hover:scale-105 active:scale-95 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500" href="#contact">
@@ -125,11 +127,11 @@
                 Hi, I'm Prajesh <span class="inline-block hover:rotate-12 transition-transform cursor-default">👋</span>
               </h1>
               <p class="blur-fade-init font-headline-item text-headline-item text-on-surface-variant dark:text-[#a1a1aa] font-medium max-w-xl" style="animation-delay: 240ms;">
-                K. Prajesh Kumar — AI Engineer building production RAG systems and offline-first LLM applications.
+                K. Prajesh Kumar — AI Engineer building offline-capable LLM applications, retrieval systems and the full-stack interfaces around them.
               </p>
             </div>
             <p class="blur-fade-init font-body-md text-body-md text-on-surface-variant dark:text-[#a1a1aa] leading-relaxed max-w-xl" style="animation-delay: 330ms;">
-              AI Engineering undergraduate who ships working software, not just coursework — deployed projects spanning RAG pipelines, offline CPU inference, and full-stack web applications. Currently an AI Trainee at <strong class="font-semibold text-on-surface dark:text-white">Viswam AI</strong>.
+              AI Engineering undergraduate at IFHE, Hyderabad, and AI Trainee (internship) at <strong class="font-semibold text-on-surface dark:text-white">Viswam AI</strong>. I design retrieval-augmented generation pipelines, run language models locally on CPU, and build React and FastAPI applications that move from prototype to public deployment.
             </p>
             <!-- Micro Quick Actions -->
             <div class="blur-fade-init flex flex-wrap items-center gap-2 pt-2" style="animation-delay: 420ms;">
@@ -141,6 +143,14 @@
                 <span aria-hidden="true" class="material-symbols-outlined text-[14px]">code</span>
                 <span>github.com/prajesh-tech</span>
               </a>
+              <a class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container dark:bg-[#18181e] hover:bg-surface-container-high dark:hover:bg-[#22222a] text-on-surface dark:text-white border border-transparent dark:border-white/10 font-label-badge text-label-badge transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500" href="#projects">
+                <span aria-hidden="true" class="material-symbols-outlined text-[14px]">folder_open</span>
+                <span>View projects</span>
+              </a>
+              <a class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container dark:bg-[#18181e] hover:bg-surface-container-high dark:hover:bg-[#22222a] text-on-surface dark:text-white border border-transparent dark:border-white/10 font-label-badge text-label-badge transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500" href="./assets/Prajesh_Kumar_Resume.pdf" download>
+                <span aria-hidden="true" class="material-symbols-outlined text-[14px]">download</span>
+                <span>Download resume</span>
+              </a>
             </div>
           </div>
           <!-- Hero Avatar / Emblem with GlareHover -->
@@ -148,7 +158,7 @@
             <div class="glare-hover-container w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-surface-container-highest dark:bg-[#22222b] p-1 shadow-md border border-black/5 dark:border-white/10" data-glare-angle="-30" data-glare-color="#ffffff" data-glare-hover="" data-glare-opacity="0.35" data-glare-size="200" data-glare-transition="800">
               <div class="w-full h-full rounded-full bg-primary-container dark:bg-[#101014] flex flex-col items-center justify-center text-on-primary dark:text-white overflow-hidden relative">
                 <span class="font-headline-section text-2xl tracking-tighter text-on-primary dark:text-white select-none">PK</span>
-                <span class="font-label-code text-[10px] text-on-primary-container dark:text-text-muted-dark tracking-widest uppercase">AI • ML</span>
+                <span class="font-label-code text-[12px] text-on-primary-container dark:text-text-muted-dark tracking-widest uppercase">AI • ML</span>
               </div>
             </div>
           </div>
@@ -160,7 +170,7 @@
             <h2 class="section-pill-capsule">About</h2>
           </div>
           <p class="font-body-md text-body-md text-on-surface-variant dark:text-[#a1a1aa] leading-relaxed">
-            I specialize in pragmatic, latency-conscious AI: building software that runs reliably under real constraints — offline CPU inference, localized language models, tightly tuned vector retrieval via <span class="font-medium text-on-surface dark:text-white">FAISS</span> &amp; <span class="font-medium text-on-surface dark:text-white">ChromaDB</span>, and responsive full-stack interfaces powered by <span class="font-medium text-on-surface dark:text-white">FastAPI</span> and <span class="font-medium text-on-surface dark:text-white">React</span>. My goal is simple: deliver deterministic, secure intelligence into products without exorbitant cloud overhead.
+            I build AI systems that perform under real constraints: no GPU, no internet connection, sensitive data. The <span class="font-medium text-on-surface dark:text-white">Offline Resume Parser</span> runs entirely on a CPU so that resumes never leave the user's machine. <span class="font-medium text-on-surface dark:text-white">Civic Truth</span> makes legislation searchable in plain language. <span class="font-medium text-on-surface dark:text-white">BloomLens</span> classifies examination questions by cognitive level and explains each decision. I work in Python and FastAPI for models and APIs, React and TypeScript for interfaces, and Docker with CI/CD for delivery. I am seeking an AI or full-stack internship in which I can own features from design to release.
           </p>
         </section>
 
@@ -170,7 +180,7 @@
             <div>
               <h2 class="section-pill-capsule">Work Experience</h2>
             </div>
-            <span class="font-label-code text-label-code text-on-surface-variant dark:text-text-muted-dark">Production • Shipping</span>
+            <span class="font-label-code text-label-code text-on-surface-variant dark:text-text-muted-dark">Current role</span>
           </div>
           <!-- Experience Item (SpotlightCard + GlareHover) -->
           <div class="reveal-on-scroll spotlight-card glare-hover-container relative bg-surface-container-lowest/90 dark:bg-[#121215]/90 backdrop-blur-sm rounded-xl p-5 sm:p-6 shadow-sm hover:shadow-md border border-black/5 dark:border-white/10 transition-shadow" data-glare-angle="-30" data-glare-color="#ffffff" data-glare-hover="" data-glare-opacity="0.25" data-glare-size="340" data-glare-transition="800" data-spotlight-card="">
@@ -187,7 +197,7 @@
                       <span class="text-on-surface-variant dark:text-text-muted-dark font-normal">•</span>
                       <span class="text-on-surface dark:text-white font-medium">Viswam AI</span>
                     </h3>
-                    <p class="font-body-sm text-body-sm text-on-surface-variant dark:text-text-muted-dark">Generative AI Product Team</p>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant dark:text-text-muted-dark">Generative AI Product Team • Internship (unpaid)</p>
                   </div>
                   <div class="inline-flex items-center gap-1 font-label-code text-label-code text-on-surface-variant dark:text-text-muted-dark bg-surface-container dark:bg-[#1b1b22] px-2.5 py-1 rounded-full w-fit">
                     <span aria-hidden="true" class="material-symbols-outlined text-[13px]">calendar_today</span>
@@ -198,32 +208,28 @@
                 <ul class="space-y-2 pt-1 font-body-sm text-body-sm text-on-surface-variant dark:text-[#a1a1aa]">
                   <li class="flex items-start gap-2">
                     <span aria-hidden="true" class="material-symbols-outlined text-[16px] text-primary dark:text-sky-400 shrink-0 mt-0.5">check_circle</span>
-                    <span><strong class="font-medium text-on-surface dark:text-white">Full-Stack AI Interfaces:</strong> Built and shipped web apps with React, Vite, and FastAPI connecting Python inference services to responsive internal UIs in high-tempo sprint cycles.</span>
+                    <span><strong class="font-medium text-on-surface dark:text-white">Full-Stack AI Interfaces:</strong> Built React, Vite and FastAPI applications that connect Python inference services to web interfaces used by the team.</span>
                   </li>
                   <li class="flex items-start gap-2">
                     <span aria-hidden="true" class="material-symbols-outlined text-[16px] text-primary dark:text-sky-400 shrink-0 mt-0.5">check_circle</span>
-                    <span><strong class="font-medium text-on-surface dark:text-white">Custom RAG Architecture:</strong> Engineered end-to-end document search and QA pipelines, owning chunking strategies, embedding generation, and semantic top-k retrieval.</span>
+                    <span><strong class="font-medium text-on-surface dark:text-white">RAG Pipelines:</strong> Developed document search and question-answering pipelines covering chunking, embedding generation and semantic retrieval.</span>
                   </li>
                   <li class="flex items-start gap-2">
                     <span aria-hidden="true" class="material-symbols-outlined text-[16px] text-primary dark:text-sky-400 shrink-0 mt-0.5">check_circle</span>
-                    <span><strong class="font-medium text-on-surface dark:text-white">Offline-First Inference:</strong> Deployed localized LLMs running on CPU, ensuring zero cloud API latency or leakage for confidential workflows.</span>
+                    <span><strong class="font-medium text-on-surface dark:text-white">Offline Inference:</strong> Ran local LLMs on CPU with Ollama and Llama.cpp, so sensitive documents are processed without cloud APIs.</span>
                   </li>
                   <li class="flex items-start gap-2">
                     <span aria-hidden="true" class="material-symbols-outlined text-[16px] text-primary dark:text-sky-400 shrink-0 mt-0.5">check_circle</span>
-                    <span><strong class="font-medium text-on-surface dark:text-white">ASR Adaptation:</strong> Preprocessed audio and adapted speech recognition models on the Mozilla Common Voice dataset using Hugging Face Transformers.</span>
-                  </li>
-                  <li class="flex items-start gap-2">
-                    <span aria-hidden="true" class="material-symbols-outlined text-[16px] text-primary dark:text-sky-400 shrink-0 mt-0.5">check_circle</span>
-                    <span><strong class="font-medium text-on-surface dark:text-white">Containerization &amp; CI/CD:</strong> Packaged inference microservices with Docker, automated testing with GitLab CI/CD, and deployed publicly onto Hugging Face Spaces.</span>
+                    <span><strong class="font-medium text-on-surface dark:text-white">Delivery &amp; Speech Models:</strong> Containerized services with Docker, configured GitLab CI/CD and deployed applications to Hugging Face Spaces. Completed a guided Whisper fine-tuning workflow on Mozilla Common Voice.</span>
                   </li>
                 </ul>
                 <!-- Tags -->
                 <div class="flex flex-wrap gap-1.5 pt-1">
-                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface-variant dark:text-text-muted-dark font-label-code text-[11px]">FastAPI</span>
-                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface-variant dark:text-text-muted-dark font-label-code text-[11px]">React</span>
-                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface-variant dark:text-text-muted-dark font-label-code text-[11px]">LangChain</span>
-                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface-variant dark:text-text-muted-dark font-label-code text-[11px]">Docker</span>
-                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface-variant dark:text-text-muted-dark font-label-code text-[11px]">Hugging Face</span>
+                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface-variant dark:text-text-muted-dark font-label-code text-[12px]">FastAPI</span>
+                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface-variant dark:text-text-muted-dark font-label-code text-[12px]">React</span>
+                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface-variant dark:text-text-muted-dark font-label-code text-[12px]">LangChain</span>
+                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface-variant dark:text-text-muted-dark font-label-code text-[12px]">Docker</span>
+                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface-variant dark:text-text-muted-dark font-label-code text-[12px]">Hugging Face</span>
                 </div>
               </div>
             </div>
@@ -245,14 +251,14 @@
               </p>
             </div>
             <!-- Interactive Category Filter Tabs -->
-            <div class="flex items-center gap-1 p-1 rounded-full bg-surface-container dark:bg-[#18181e] border border-black/5 dark:border-white/10 w-fit shrink-0 self-start sm:self-auto" id="project-filter-tabs" role="tablist" aria-label="Filter projects">
-              <button role="tab" aria-selected="true" aria-controls="project-grid" data-filter="all" class="project-tab-btn active px-3 py-1 rounded-full text-[11px] sm:text-xs font-medium transition-all cursor-pointer bg-primary dark:bg-white text-on-primary dark:text-black shadow-sm" type="button">All (4)</button>
-              <button role="tab" aria-selected="false" aria-controls="project-grid" data-filter="ai" class="project-tab-btn px-3 py-1 rounded-full text-[11px] sm:text-xs font-medium transition-all cursor-pointer text-on-surface-variant dark:text-text-muted-dark hover:text-on-surface dark:hover:text-white" type="button">AI &amp; RAG</button>
-              <button role="tab" aria-selected="false" aria-controls="project-grid" data-filter="fullstack" class="project-tab-btn px-3 py-1 rounded-full text-[11px] sm:text-xs font-medium transition-all cursor-pointer text-on-surface-variant dark:text-text-muted-dark hover:text-on-surface dark:hover:text-white" type="button">Full-Stack</button>
+            <div class="flex items-center gap-1 p-1 rounded-full bg-surface-container dark:bg-[#18181e] border border-black/5 dark:border-white/10 w-fit shrink-0 self-start sm:self-auto" id="project-filter-tabs" aria-label="Project categories" role="tablist" aria-label="Filter projects">
+              <button role="tab" aria-selected="true" aria-controls="project-grid" data-filter="all" class="project-tab-btn active px-3 py-1 rounded-full text-[12px] sm:text-xs font-medium transition-all cursor-pointer bg-primary dark:bg-white text-on-primary dark:text-black shadow-sm" type="button">All (4)</button>
+              <button role="tab" aria-selected="false" aria-controls="project-grid" data-filter="ai" class="project-tab-btn px-3 py-1 rounded-full text-[12px] sm:text-xs font-medium transition-all cursor-pointer text-on-surface-variant dark:text-text-muted-dark hover:text-on-surface dark:hover:text-white" type="button">AI &amp; RAG</button>
+              <button role="tab" aria-selected="false" aria-controls="project-grid" data-filter="fullstack" class="project-tab-btn px-3 py-1 rounded-full text-[12px] sm:text-xs font-medium transition-all cursor-pointer text-on-surface-variant dark:text-text-muted-dark hover:text-on-surface dark:hover:text-white" type="button">Full-Stack</button>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="project-grid">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="project-grid" role="tabpanel" aria-label="Projects">
             <!-- Project 1: Offline Resume Parser -->
             <div class="project-card reveal-on-scroll spotlight-card glare-hover-container group flex flex-col justify-between bg-surface-container-lowest/90 dark:bg-[#121215]/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-sm hover:shadow-md border border-black/5 dark:border-white/10 transition-all" data-category="ai" data-glare-angle="-30" data-glare-color="#ffffff" data-glare-hover="" data-glare-opacity="0.25" data-glare-size="340" data-glare-transition="800" data-spotlight-card="">
               <div class="p-5 space-y-3 relative z-10">
@@ -260,7 +266,7 @@
                   <div class="w-8 h-8 rounded-lg bg-surface-container dark:bg-[#1b1b22] flex items-center justify-center">
                     <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface dark:text-white">description</span>
                   </div>
-                  <span class="font-label-code text-[11px] text-on-surface-variant dark:text-text-muted-dark bg-surface-container dark:bg-[#1b1b22] px-2 py-0.5 rounded">Local CPU</span>
+                  <span class="font-label-code text-[12px] text-on-surface-variant dark:text-text-muted-dark bg-surface-container dark:bg-[#1b1b22] px-2 py-0.5 rounded">Local CPU</span>
                 </div>
                 <div class="space-y-1">
                   <h3 class="font-headline-item text-headline-item text-on-surface dark:text-white group-hover:text-primary dark:group-hover:text-sky-400 transition-colors">
@@ -272,11 +278,11 @@
                 </div>
                 <!-- Tags -->
                 <div class="flex flex-wrap gap-1.5 pt-1">
-                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[10px] font-medium">React</span>
-                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[10px] font-medium">FastAPI</span>
-                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[10px] font-medium">Python</span>
-                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[10px] font-medium">OCR</span>
-                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[10px] font-medium">Local AI Inference</span>
+                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[12px] font-medium">React</span>
+                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[12px] font-medium">FastAPI</span>
+                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[12px] font-medium">Python</span>
+                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[12px] font-medium">OCR</span>
+                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[12px] font-medium">Local AI Inference</span>
                 </div>
               </div>
               <div class="px-5 pb-4 pt-2 flex items-center gap-2 relative z-10">
@@ -298,7 +304,7 @@
                   <div class="w-8 h-8 rounded-lg bg-surface-container dark:bg-[#1b1b22] flex items-center justify-center">
                     <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface dark:text-white">account_balance</span>
                   </div>
-                  <span class="font-label-code text-[11px] text-on-surface-variant dark:text-text-muted-dark bg-surface-container dark:bg-[#1b1b22] px-2 py-0.5 rounded">RAG Platform</span>
+                  <span class="font-label-code text-[12px] text-on-surface-variant dark:text-text-muted-dark bg-surface-container dark:bg-[#1b1b22] px-2 py-0.5 rounded">RAG Platform</span>
                 </div>
                 <div class="space-y-1">
                   <h3 class="font-headline-item text-headline-item text-on-surface dark:text-white group-hover:text-primary dark:group-hover:text-sky-400 transition-colors">
@@ -310,12 +316,12 @@
                 </div>
                 <!-- Tags -->
                 <div class="flex flex-wrap gap-1.5 pt-1">
-                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[10px] font-medium">Python</span>
-                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[10px] font-medium">LangChain</span>
-                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[10px] font-medium">Streamlit</span>
-                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[10px] font-medium">FAISS</span>
-                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[10px] font-medium">ChromaDB</span>
-                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[10px] font-medium">Hugging Face</span>
+                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[12px] font-medium">Python</span>
+                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[12px] font-medium">LangChain</span>
+                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[12px] font-medium">Streamlit</span>
+                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[12px] font-medium">FAISS</span>
+                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[12px] font-medium">ChromaDB</span>
+                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[12px] font-medium">Hugging Face</span>
                 </div>
               </div>
               <div class="px-5 pb-4 pt-2 flex items-center gap-2 relative z-10">
@@ -330,35 +336,44 @@
               </div>
             </div>
 
-            <!-- Project 3: Uncover Truth -->
-            <div class="project-card reveal-on-scroll spotlight-card glare-hover-container group flex flex-col justify-between bg-surface-container-lowest/90 dark:bg-[#121215]/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-sm hover:shadow-md border border-black/5 dark:border-white/10 transition-all" data-category="fullstack" data-glare-angle="-30" data-glare-color="#ffffff" data-glare-hover="" data-glare-opacity="0.25" data-glare-size="340" data-glare-transition="800" data-spotlight-card="">
+
+            <!-- Project 3: BloomLens -->
+            <div class="project-card reveal-on-scroll spotlight-card glare-hover-container group flex flex-col justify-between bg-surface-container-lowest/90 dark:bg-[#121215]/90 backdrop-blur-sm rounded-xl overflow-hidden shadow-sm hover:shadow-md border border-black/5 dark:border-white/10 transition-all" data-category="ai fullstack" data-glare-angle="-30" data-glare-color="#ffffff" data-glare-hover="" data-glare-opacity="0.25" data-glare-size="340" data-glare-transition="800" data-spotlight-card="">
               <div class="p-5 space-y-3 relative z-10">
                 <div class="flex items-center justify-between">
                   <div class="w-8 h-8 rounded-lg bg-surface-container dark:bg-[#1b1b22] flex items-center justify-center">
-                    <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface dark:text-white">extension</span>
+                    <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface dark:text-white">psychology</span>
                   </div>
-                  <span class="font-label-code text-[11px] text-on-surface-variant dark:text-text-muted-dark bg-surface-container dark:bg-[#1b1b22] px-2 py-0.5 rounded">Dockerized</span>
+                  <span class="font-label-code text-[12px] text-on-surface-variant dark:text-text-muted-dark bg-surface-container dark:bg-[#1b1b22] px-2 py-0.5 rounded">Document Intelligence</span>
                 </div>
                 <div class="space-y-1">
                   <h3 class="font-headline-item text-headline-item text-on-surface dark:text-white group-hover:text-primary dark:group-hover:text-sky-400 transition-colors">
-                    Uncover Truth
+                    BloomLens
                   </h3>
                   <p class="font-body-sm text-body-sm text-on-surface-variant dark:text-[#a1a1aa] line-clamp-3 leading-relaxed">
-                    Logic-puzzle web application engineered for cross-platform play, featuring state synchronization, i18n localization, and automated multi-stage Docker builds.
+                    Reads past exam papers (PDF, DOCX, scans), classifies every question by Bloom's level L1–L6 with explainable scoring, and flags repeated questions across years.
                   </p>
                 </div>
                 <!-- Tags -->
                 <div class="flex flex-wrap gap-1.5 pt-1">
-                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[10px] font-medium">React</span>
-                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[10px] font-medium">Express.js</span>
-                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[10px] font-medium">Docker</span>
+                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[12px] font-medium">Python</span>
+                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[12px] font-medium">FastAPI</span>
+                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[12px] font-medium">React</span>
+                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[12px] font-medium">TypeScript</span>
+                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[12px] font-medium">PaddleOCR</span>
+                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[12px] font-medium">FAISS</span>
+                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[12px] font-medium">Gemini</span>
                 </div>
               </div>
               <div class="px-5 pb-4 pt-2 flex items-center gap-2 relative z-10">
-                <a class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-surface-container dark:bg-[#1b1b22] hover:bg-surface-container-high dark:hover:bg-[#252530] text-on-surface dark:text-white font-label-badge text-label-badge transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500" href="https://github.com/prajesh-tech/Uncover-Truth" rel="noreferrer" target="_blank">
+                <a class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-surface-container dark:bg-[#1b1b22] hover:bg-surface-container-high dark:hover:bg-[#252530] text-on-surface dark:text-white font-label-badge text-label-badge transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500" href="https://github.com/prajesh-tech/Bloom-Lens" rel="noreferrer" target="_blank">
                   <span aria-hidden="true" class="material-symbols-outlined text-[13px]">code</span>
                   <span>Source</span>
                 </a>
+                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-surface-container dark:bg-[#1b1b22] text-on-surface-variant dark:text-text-muted-dark font-label-badge text-label-badge">
+                  <span aria-hidden="true" class="material-symbols-outlined text-[13px]">fact_check</span>
+                  <span>Explainable AI</span>
+                </span>
               </div>
             </div>
 
@@ -369,22 +384,21 @@
                   <div class="w-8 h-8 rounded-lg bg-surface-container dark:bg-[#1b1b22] flex items-center justify-center">
                     <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface dark:text-white">car_repair</span>
                   </div>
-                  <span class="font-label-code text-[11px] text-on-surface-variant dark:text-text-muted-dark bg-surface-container dark:bg-[#1b1b22] px-2 py-0.5 rounded">Relational Engine</span>
+                  <span class="font-label-code text-[12px] text-on-surface-variant dark:text-text-muted-dark bg-surface-container dark:bg-[#1b1b22] px-2 py-0.5 rounded">Relational Engine</span>
                 </div>
                 <div class="space-y-1">
                   <h3 class="font-headline-item text-headline-item text-on-surface dark:text-white group-hover:text-primary dark:group-hover:text-sky-400 transition-colors">
                     Auto Repair Hub
                   </h3>
                   <p class="font-body-sm text-body-sm text-on-surface-variant dark:text-[#a1a1aa] line-clamp-3 leading-relaxed">
-                    Relational database engine and full automotive service management system supporting automated maintenance scheduling, real-time ticket tracking, technician role assignment, and inventory sync.
+                    Auto repair shop management system built on a normalized MySQL schema for customers, service records and inventory, with a Node/Express API and web frontend.
                   </p>
                 </div>
                 <!-- Tags -->
                 <div class="flex flex-wrap gap-1.5 pt-1">
-                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[10px] font-medium">MySQL</span>
-                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[10px] font-medium">Relational Database Engine</span>
-                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[10px] font-medium">FastAPI</span>
-                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[10px] font-medium">React</span>
+                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[12px] font-medium">MySQL</span>
+                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[12px] font-medium">Node.js</span>
+                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[12px] font-medium">Express</span>
                 </div>
               </div>
               <div class="px-5 pb-4 pt-2 flex items-center gap-2 relative z-10">
@@ -409,18 +423,22 @@
           <div class="space-y-4">
             <!-- AI & Machine Learning -->
             <div class="space-y-2">
-              <span class="font-label-code text-[11px] text-on-surface-variant dark:text-text-muted-dark uppercase tracking-wider block">AI &amp; Machine Learning</span>
+              <span class="font-label-code text-[12px] text-on-surface-variant dark:text-text-muted-dark uppercase tracking-wider block">AI &amp; Machine Learning</span>
               <div class="skill-pill-cluster">
                 <span class="skill-pill-item px-3 py-1 rounded-full bg-surface-container-lowest/90 dark:bg-[#121215]/90 backdrop-blur-sm text-on-surface dark:text-white border border-black/5 dark:border-white/10 font-label-badge text-label-badge shadow-sm">LangChain</span>
                 <span class="skill-pill-item px-3 py-1 rounded-full bg-surface-container-lowest/90 dark:bg-[#121215]/90 backdrop-blur-sm text-on-surface dark:text-white border border-black/5 dark:border-white/10 font-label-badge text-label-badge shadow-sm">Hugging Face Transformers</span>
                 <span class="skill-pill-item px-3 py-1 rounded-full bg-surface-container-lowest/90 dark:bg-[#121215]/90 backdrop-blur-sm text-on-surface dark:text-white border border-black/5 dark:border-white/10 font-label-badge text-label-badge shadow-sm">Sentence Transformers</span>
                 <span class="skill-pill-item px-3 py-1 rounded-full bg-surface-container-lowest/90 dark:bg-[#121215]/90 backdrop-blur-sm text-on-surface dark:text-white border border-black/5 dark:border-white/10 font-label-badge text-label-badge shadow-sm">RAG Architecture</span>
                 <span class="skill-pill-item px-3 py-1 rounded-full bg-surface-container-lowest/90 dark:bg-[#121215]/90 backdrop-blur-sm text-on-surface dark:text-white border border-black/5 dark:border-white/10 font-label-badge text-label-badge shadow-sm">Prompt Engineering</span>
-              </div>
+                <span class="skill-pill-item px-3 py-1 rounded-full bg-surface-container-lowest/90 dark:bg-[#121215]/90 backdrop-blur-sm text-on-surface dark:text-white border border-black/5 dark:border-white/10 font-label-badge text-label-badge shadow-sm">Ollama</span>
+                  <span class="skill-pill-item px-3 py-1 rounded-full bg-surface-container-lowest/90 dark:bg-[#121215]/90 backdrop-blur-sm text-on-surface dark:text-white border border-black/5 dark:border-white/10 font-label-badge text-label-badge shadow-sm">Llama.cpp</span>
+                  <span class="skill-pill-item px-3 py-1 rounded-full bg-surface-container-lowest/90 dark:bg-[#121215]/90 backdrop-blur-sm text-on-surface dark:text-white border border-black/5 dark:border-white/10 font-label-badge text-label-badge shadow-sm">Whisper (ASR)</span>
+                  <span class="skill-pill-item px-3 py-1 rounded-full bg-surface-container-lowest/90 dark:bg-[#121215]/90 backdrop-blur-sm text-on-surface dark:text-white border border-black/5 dark:border-white/10 font-label-badge text-label-badge shadow-sm">OCR</span>
+                </div>
             </div>
             <!-- Vector Stores & Backend -->
             <div class="space-y-2">
-              <span class="font-label-code text-[11px] text-on-surface-variant dark:text-text-muted-dark uppercase tracking-wider block">Vector Stores &amp; Backend</span>
+              <span class="font-label-code text-[12px] text-on-surface-variant dark:text-text-muted-dark uppercase tracking-wider block">Vector Stores &amp; Backend</span>
               <div class="skill-pill-cluster">
                 <span class="skill-pill-item px-3 py-1 rounded-full bg-surface-container-lowest/90 dark:bg-[#121215]/90 backdrop-blur-sm text-on-surface dark:text-white border border-black/5 dark:border-white/10 font-label-badge text-label-badge shadow-sm">FAISS</span>
                 <span class="skill-pill-item px-3 py-1 rounded-full bg-surface-container-lowest/90 dark:bg-[#121215]/90 backdrop-blur-sm text-on-surface dark:text-white border border-black/5 dark:border-white/10 font-label-badge text-label-badge shadow-sm">ChromaDB</span>
@@ -434,7 +452,7 @@
             </div>
             <!-- Languages & Web Stack -->
             <div class="space-y-2">
-              <span class="font-label-code text-[11px] text-on-surface-variant dark:text-text-muted-dark uppercase tracking-wider block">Languages &amp; Web Stack</span>
+              <span class="font-label-code text-[12px] text-on-surface-variant dark:text-text-muted-dark uppercase tracking-wider block">Languages &amp; Web Stack</span>
               <div class="skill-pill-cluster">
                 <span class="skill-pill-item px-3 py-1 rounded-full bg-surface-container-lowest/90 dark:bg-[#121215]/90 backdrop-blur-sm text-on-surface dark:text-white border border-black/5 dark:border-white/10 font-label-badge text-label-badge shadow-sm">Python</span>
                 <span class="skill-pill-item px-3 py-1 rounded-full bg-surface-container-lowest/90 dark:bg-[#121215]/90 backdrop-blur-sm text-on-surface dark:text-white border border-black/5 dark:border-white/10 font-label-badge text-label-badge shadow-sm">TypeScript</span>
@@ -445,6 +463,18 @@
                 <span class="skill-pill-item px-3 py-1 rounded-full bg-surface-container-lowest/90 dark:bg-[#121215]/90 backdrop-blur-sm text-on-surface dark:text-white border border-black/5 dark:border-white/10 font-label-badge text-label-badge shadow-sm">Java</span>
                 <span class="skill-pill-item px-3 py-1 rounded-full bg-surface-container-lowest/90 dark:bg-[#121215]/90 backdrop-blur-sm text-on-surface dark:text-white border border-black/5 dark:border-white/10 font-label-badge text-label-badge shadow-sm">C</span>
                 <span class="skill-pill-item px-3 py-1 rounded-full bg-surface-container-lowest/90 dark:bg-[#121215]/90 backdrop-blur-sm text-on-surface dark:text-white border border-black/5 dark:border-white/10 font-label-badge text-label-badge shadow-sm">Shell</span>
+              </div>
+            </div>
+            <!-- Infrastructure & DevOps -->
+            <div class="space-y-2">
+              <span class="font-label-code text-[12px] text-on-primary-container dark:text-text-muted-dark tracking-widest uppercase">Infrastructure &amp; DevOps</span>
+              <div class="skill-pill-cluster">
+                <span class="skill-pill-item px-3 py-1 rounded-full bg-surface-container-lowest/90 dark:bg-[#121215]/90 backdrop-blur-sm text-on-surface dark:text-white border border-black/5 dark:border-white/10 font-label-badge text-label-badge shadow-sm">Docker</span>
+                <span class="skill-pill-item px-3 py-1 rounded-full bg-surface-container-lowest/90 dark:bg-[#121215]/90 backdrop-blur-sm text-on-surface dark:text-white border border-black/5 dark:border-white/10 font-label-badge text-label-badge shadow-sm">GitLab CI/CD</span>
+                <span class="skill-pill-item px-3 py-1 rounded-full bg-surface-container-lowest/90 dark:bg-[#121215]/90 backdrop-blur-sm text-on-surface dark:text-white border border-black/5 dark:border-white/10 font-label-badge text-label-badge shadow-sm">Git &amp; GitHub</span>
+                <span class="skill-pill-item px-3 py-1 rounded-full bg-surface-container-lowest/90 dark:bg-[#121215]/90 backdrop-blur-sm text-on-surface dark:text-white border border-black/5 dark:border-white/10 font-label-badge text-label-badge shadow-sm">Hugging Face Spaces</span>
+                <span class="skill-pill-item px-3 py-1 rounded-full bg-surface-container-lowest/90 dark:bg-[#121215]/90 backdrop-blur-sm text-on-surface dark:text-white border border-black/5 dark:border-white/10 font-label-badge text-label-badge shadow-sm">PyTest</span>
+                <span class="skill-pill-item px-3 py-1 rounded-full bg-surface-container-lowest/90 dark:bg-[#121215]/90 backdrop-blur-sm text-on-surface dark:text-white border border-black/5 dark:border-white/10 font-label-badge text-label-badge shadow-sm">Linux (WSL)</span>
               </div>
             </div>
           </div>
@@ -472,15 +502,15 @@
                 </span>
               </div>
               <div class="space-y-1.5 pt-1">
-                <span class="font-label-code text-[10px] text-on-surface-variant dark:text-text-muted-dark uppercase tracking-wider">Key Coursework</span>
+                <span class="font-label-code text-[12px] text-on-surface-variant dark:text-text-muted-dark uppercase tracking-wider">Key Coursework</span>
                 <div class="flex flex-wrap gap-1.5">
-                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[11px]">Data Structures</span>
-                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[11px]">Algorithms</span>
-                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[11px]">DBMS</span>
-                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[11px]">Operating Systems</span>
-                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[11px]">Computer Networks</span>
-                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[11px]">AI &amp; Machine Learning</span>
-                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[11px]">Web Architecture</span>
+                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[12px]">Data Structures</span>
+                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[12px]">Algorithms</span>
+                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[12px]">DBMS</span>
+                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[12px]">Operating Systems</span>
+                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[12px]">Computer Networks</span>
+                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[12px]">AI &amp; Machine Learning</span>
+                  <span class="px-2 py-0.5 rounded-md bg-surface-container dark:bg-[#1b1b22] text-on-surface dark:text-white text-[12px]">Web Architecture</span>
                 </div>
               </div>
             </div>
@@ -524,7 +554,7 @@
           <div class="space-y-1 max-w-md mx-auto relative z-10">
             <h3 class="font-headline-section text-headline-section text-on-surface dark:text-white">Let's build together.</h3>
             <p class="font-body-md text-body-md text-on-surface-variant dark:text-[#a1a1aa]">
-              Seeking AI Engineer or Full-Stack developer internship opportunities. Open to discussions on offline inference, local RAG architectures, or contract prototypes.
+              Seeking AI Engineer and Full-Stack Developer internships. Available to discuss offline inference, local RAG architectures and prototype development.
             </p>
           </div>
           <div class="flex flex-wrap items-center justify-center gap-3 pt-2 relative z-10">
@@ -532,19 +562,29 @@
               <span aria-hidden="true" class="material-symbols-outlined text-[16px]">mail</span>
               <span>prajeshkaniganti@gmail.com</span>
             </button>
-            <button class="copy-contact-btn inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container dark:bg-[#1b1b22] hover:bg-surface-container-high dark:hover:bg-[#252530] text-on-surface dark:text-white font-label-badge text-label-badge transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 cursor-pointer" data-copy="+917893331291" data-type="Phone number" type="button" aria-label="Copy phone number">
-              <span aria-hidden="true" class="material-symbols-outlined text-[16px]">call</span>
-              <span>+91 7893331291</span>
-            </button>
             <a class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container dark:bg-[#1b1b22] hover:bg-surface-container-high dark:hover:bg-[#252530] text-on-surface dark:text-white font-label-badge text-label-badge transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500" href="https://github.com/prajesh-tech" rel="noreferrer" target="_blank">
               <span aria-hidden="true" class="material-symbols-outlined text-[16px]">code</span>
               <span>GitHub</span>
+            </a>
+            <a class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container dark:bg-[#1b1b22] hover:bg-surface-container-high dark:hover:bg-[#252530] text-on-surface dark:text-white font-label-badge text-label-badge transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500" href="https://www.linkedin.com/in/prajesh-kaniganti-20453538a" rel="noreferrer" target="_blank">
+              <span aria-hidden="true" class="material-symbols-outlined text-[16px]">work</span>
+              <span>LinkedIn</span>
             </a>
           </div>
         </section>
       </div>
     </div>
   </main>
+
+  <footer class="relative z-10 w-full max-w-container-max mx-auto px-space-md pb-10 pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 font-body-sm text-body-sm text-on-surface-variant dark:text-text-muted-dark">
+    <p>© 2026 K. Prajesh Kumar. Hyderabad, India.</p>
+    <nav aria-label="Footer" class="flex items-center gap-4">
+      <a class="hover:text-on-surface dark:hover:text-white underline-offset-4 hover:underline" href="https://github.com/prajesh-tech" rel="noreferrer" target="_blank">GitHub</a>
+      <a class="hover:text-on-surface dark:hover:text-white underline-offset-4 hover:underline" href="https://www.linkedin.com/in/prajesh-kaniganti-20453538a" rel="noreferrer" target="_blank">LinkedIn</a>
+      <a class="hover:text-on-surface dark:hover:text-white underline-offset-4 hover:underline" href="./assets/Prajesh_Kumar_Resume.pdf" download>Resume</a>
+    </nav>
+  </footer>
+  <button id="back-to-top" type="button" aria-label="Back to top" class="font-label-badge"><span aria-hidden="true" class="material-symbols-outlined text-[18px]">arrow_upward</span></button>
 
   <script>
   /**
@@ -553,7 +593,7 @@
   (function initTheme() {
     function toggleTheme() {
       const isDark = document.documentElement.classList.toggle('dark');
-      localStorage.setItem('prajesh_theme', isDark ? 'dark' : 'light');
+      try { localStorage.setItem('prajesh_theme', isDark ? 'dark' : 'light'); } catch (e) {}
       updateSpotlightCardsTheme(isDark);
       if (window.updateDotFieldTheme) {
         window.updateDotFieldTheme(isDark);
@@ -562,7 +602,8 @@
 
     if (window.matchMedia) {
       window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-        if (!localStorage.getItem('prajesh_theme')) {
+        let _t = null; try { _t = localStorage.getItem('prajesh_theme'); } catch (e) {}
+        if (!_t) {
           if (e.matches) {
             document.documentElement.classList.add('dark');
           } else {
@@ -681,7 +722,7 @@
         for (let i = 0; i < dots.length; i++) {
           const dot = dots[i];
           ctx.beginPath();
-          ctx.arc(dot.originX, dot.originY, dot.baseRadius, 0, Math.PI * 2);
+          ctx.arc(dot.x, dot.y, dot.baseRadius, 0, Math.PI * 2);
           ctx.fill();
         }
       }
@@ -799,7 +840,7 @@
         }
       }
 
-      window.addEventListener('resize', resize, { passive: true });
+      let _rt; window.addEventListener('resize', () => { clearTimeout(_rt); _rt = setTimeout(resize, 150); }, { passive: true });
 
       if (!isTouchPrimary) {
         window.addEventListener('mousemove', (e) => {
@@ -904,7 +945,8 @@
       }
       const containerRect = container.getBoundingClientRect();
       const targetRect = target.getBoundingClientRect();
-      const leftOffset = targetRect.left - containerRect.left;
+      const leftOffset = targetRect.left - containerRect.left + container.scrollLeft;
+      container.scrollTo({ left: target.offsetLeft - (container.clientWidth - target.offsetWidth) / 2, behavior: 'smooth' });
       const width = targetRect.width;
 
       indicator.style.width = `${width}px`;
@@ -931,6 +973,7 @@
       positionIndicator(activeLink);
     });
 
+    window.addEventListener('resize', () => positionIndicator(activeLink), { passive: true });
     // Set initial indicator position
     setTimeout(() => {
       positionIndicator(activeLink);
@@ -938,7 +981,7 @@
 
     // Sync with scroll position
     window.addEventListener('scroll', () => {
-      const scrollPos = window.scrollY + 140;
+      const scrollPos = (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) ? Number.MAX_SAFE_INTEGER : window.scrollY + 140;
       const sections = ['home', 'about', 'experience', 'projects', 'skills', 'education', 'contact'];
       for (let i = sections.length - 1; i >= 0; i--) {
         const el = document.getElementById(sections[i]);
@@ -1025,7 +1068,7 @@
 
         projectCards.forEach(card => {
           const category = card.dataset.category;
-          if (filter === 'all' || category === filter) {
+          if (filter === 'all' || (category || '').split(' ').includes(filter)) {
             card.style.display = 'flex';
             card.style.opacity = '1';
             card.style.transform = 'scale(1)';
@@ -1075,7 +1118,7 @@
             if (icon) icon.textContent = originalIcon;
           }, 1800);
         } catch (err) {
-          showToast(`Copied: ${text}`);
+          showToast('Couldn\'t copy — please copy it manually');
         }
       });
     });
@@ -1095,7 +1138,9 @@
     const items = Array.from(itemsList.querySelectorAll('.cmd-item'));
     let selectedIndex = 0;
 
+    let lastFocus = null;
     function openPalette() {
+      lastFocus = document.activeElement;
       backdrop.classList.add('cmd-open');
       searchInput.value = '';
       filterItems('');
@@ -1106,6 +1151,7 @@
 
     function closePalette() {
       backdrop.classList.remove('cmd-open');
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
     }
 
     function updateSelection() {
@@ -1154,9 +1200,6 @@
       } else if (cmd === 'copy-email') {
         try { await navigator.clipboard.writeText('prajeshkaniganti@gmail.com'); } catch(e) {}
         showToast('Copied email to clipboard!');
-      } else if (cmd === 'copy-phone') {
-        try { await navigator.clipboard.writeText('+917893331291'); } catch(e) {}
-        showToast('Copied phone number to clipboard!');
       } else if (cmd === 'toggle-theme') {
         const topToggle = document.getElementById('theme-toggle-btn');
         if (topToggle) topToggle.click();
@@ -1177,6 +1220,8 @@
         }
       } else if (e.key === 'Escape' && backdrop.classList.contains('cmd-open')) {
         closePalette();
+      } else if (backdrop.classList.contains('cmd-open') && e.key === 'Tab') {
+        e.preventDefault(); searchInput.focus();
       } else if (backdrop.classList.contains('cmd-open')) {
         const visibleItems = items.filter(el => el.style.display !== 'none');
         if (!visibleItems.length) return;
@@ -1287,6 +1332,8 @@
   })();
   </script>
 
+  <script src="./assets/effects.js" defer></script>
+
   <!-- Interactive Feedback Toast Notification -->
   <div id="toast-notification" class="flex items-center gap-2 px-4 py-2.5 rounded-full bg-neutral-900/90 dark:bg-white text-white dark:text-black shadow-2xl border border-white/10 dark:border-black/10 font-label-badge text-xs" role="alert" aria-live="polite">
     <span aria-hidden="true" class="material-symbols-outlined text-[16px] text-emerald-400 dark:text-emerald-600">check_circle</span>
@@ -1300,104 +1347,97 @@
       <div class="flex items-center gap-2.5 px-4 py-3.5 border-b border-black/5 dark:border-white/10">
         <span aria-hidden="true" class="material-symbols-outlined text-on-surface-variant dark:text-text-muted-dark text-[20px]">search</span>
         <input type="text" id="cmd-search-input" placeholder="Type a command or search..." autocomplete="off" class="w-full bg-transparent border-0 outline-none focus:outline-none focus:ring-0 text-on-surface dark:text-white placeholder:text-on-surface-variant/60 dark:placeholder:text-text-muted-dark/60 text-sm font-sans" />
-        <kbd class="px-2 py-0.5 rounded bg-surface-container dark:bg-[#202028] text-on-surface-variant dark:text-text-muted-dark font-label-code text-[10px]">ESC</kbd>
+        <kbd class="px-2 py-0.5 rounded bg-surface-container dark:bg-[#202028] text-on-surface-variant dark:text-text-muted-dark font-label-code text-[12px]">ESC</kbd>
       </div>
 
       <!-- Actionable Items List -->
       <div id="cmd-items-list" class="overflow-y-auto p-2 space-y-1">
         <!-- Navigation Section -->
-        <div class="px-2 pt-1 pb-1 font-label-code text-[10px] uppercase tracking-wider text-on-surface-variant dark:text-text-muted-dark font-semibold">Navigation</div>
+        <div class="px-2 pt-1 pb-1 font-label-code text-[12px] uppercase tracking-wider text-on-surface-variant dark:text-text-muted-dark font-semibold">Navigation</div>
         <button type="button" data-cmd="nav" data-target="#home" class="cmd-item w-full flex items-center justify-between px-3 py-2 rounded-xl text-left hover:bg-black/5 dark:hover:bg-white/10 text-on-surface dark:text-white text-sm transition-colors cursor-pointer group">
           <span class="flex items-center gap-2.5">
             <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface-variant dark:text-text-muted-dark group-hover:text-primary dark:group-hover:text-white">home</span>
             <span>Home</span>
           </span>
-          <span class="font-label-code text-[11px] text-on-surface-variant dark:text-text-muted-dark">Jump</span>
+          <span class="font-label-code text-[12px] text-on-surface-variant dark:text-text-muted-dark">Jump</span>
         </button>
         <button type="button" data-cmd="nav" data-target="#about" class="cmd-item w-full flex items-center justify-between px-3 py-2 rounded-xl text-left hover:bg-black/5 dark:hover:bg-white/10 text-on-surface dark:text-white text-sm transition-colors cursor-pointer group">
           <span class="flex items-center gap-2.5">
             <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface-variant dark:text-text-muted-dark group-hover:text-primary dark:group-hover:text-white">person</span>
             <span>About</span>
           </span>
-          <span class="font-label-code text-[11px] text-on-surface-variant dark:text-text-muted-dark">Jump</span>
+          <span class="font-label-code text-[12px] text-on-surface-variant dark:text-text-muted-dark">Jump</span>
         </button>
         <button type="button" data-cmd="nav" data-target="#experience" class="cmd-item w-full flex items-center justify-between px-3 py-2 rounded-xl text-left hover:bg-black/5 dark:hover:bg-white/10 text-on-surface dark:text-white text-sm transition-colors cursor-pointer group">
           <span class="flex items-center gap-2.5">
             <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface-variant dark:text-text-muted-dark group-hover:text-primary dark:group-hover:text-white">business_center</span>
             <span>Work Experience</span>
           </span>
-          <span class="font-label-code text-[11px] text-on-surface-variant dark:text-text-muted-dark">Jump</span>
+          <span class="font-label-code text-[12px] text-on-surface-variant dark:text-text-muted-dark">Jump</span>
         </button>
         <button type="button" data-cmd="nav" data-target="#projects" class="cmd-item w-full flex items-center justify-between px-3 py-2 rounded-xl text-left hover:bg-black/5 dark:hover:bg-white/10 text-on-surface dark:text-white text-sm transition-colors cursor-pointer group">
           <span class="flex items-center gap-2.5">
             <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface-variant dark:text-text-muted-dark group-hover:text-primary dark:group-hover:text-white">terminal</span>
             <span>Projects</span>
           </span>
-          <span class="font-label-code text-[11px] text-on-surface-variant dark:text-text-muted-dark">Jump</span>
+          <span class="font-label-code text-[12px] text-on-surface-variant dark:text-text-muted-dark">Jump</span>
         </button>
         <button type="button" data-cmd="nav" data-target="#skills" class="cmd-item w-full flex items-center justify-between px-3 py-2 rounded-xl text-left hover:bg-black/5 dark:hover:bg-white/10 text-on-surface dark:text-white text-sm transition-colors cursor-pointer group">
           <span class="flex items-center gap-2.5">
             <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface-variant dark:text-text-muted-dark group-hover:text-primary dark:group-hover:text-white">build</span>
             <span>Technical Skills</span>
           </span>
-          <span class="font-label-code text-[11px] text-on-surface-variant dark:text-text-muted-dark">Jump</span>
+          <span class="font-label-code text-[12px] text-on-surface-variant dark:text-text-muted-dark">Jump</span>
         </button>
         <button type="button" data-cmd="nav" data-target="#education" class="cmd-item w-full flex items-center justify-between px-3 py-2 rounded-xl text-left hover:bg-black/5 dark:hover:bg-white/10 text-on-surface dark:text-white text-sm transition-colors cursor-pointer group">
           <span class="flex items-center gap-2.5">
             <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface-variant dark:text-text-muted-dark group-hover:text-primary dark:group-hover:text-white">school</span>
             <span>Education</span>
           </span>
-          <span class="font-label-code text-[11px] text-on-surface-variant dark:text-text-muted-dark">Jump</span>
+          <span class="font-label-code text-[12px] text-on-surface-variant dark:text-text-muted-dark">Jump</span>
         </button>
         <button type="button" data-cmd="nav" data-target="#contact" class="cmd-item w-full flex items-center justify-between px-3 py-2 rounded-xl text-left hover:bg-black/5 dark:hover:bg-white/10 text-on-surface dark:text-white text-sm transition-colors cursor-pointer group">
           <span class="flex items-center gap-2.5">
             <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface-variant dark:text-text-muted-dark group-hover:text-primary dark:group-hover:text-white">mail</span>
             <span>Contact</span>
           </span>
-          <span class="font-label-code text-[11px] text-on-surface-variant dark:text-text-muted-dark">Jump</span>
+          <span class="font-label-code text-[12px] text-on-surface-variant dark:text-text-muted-dark">Jump</span>
         </button>
 
         <!-- Actions Section -->
-        <div class="px-2 pt-2.5 pb-1 font-label-code text-[10px] uppercase tracking-wider text-on-surface-variant dark:text-text-muted-dark font-semibold">Quick Actions</div>
+        <div class="px-2 pt-2.5 pb-1 font-label-code text-[12px] uppercase tracking-wider text-on-surface-variant dark:text-text-muted-dark font-semibold">Quick Actions</div>
         <button type="button" data-cmd="copy-email" class="cmd-item w-full flex items-center justify-between px-3 py-2 rounded-xl text-left hover:bg-black/5 dark:hover:bg-white/10 text-on-surface dark:text-white text-sm transition-colors cursor-pointer group">
           <span class="flex items-center gap-2.5">
             <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface-variant dark:text-text-muted-dark group-hover:text-primary dark:group-hover:text-white">content_copy</span>
             <span>Copy Email Address</span>
           </span>
-          <span class="font-label-code text-[11px] text-on-surface-variant dark:text-text-muted-dark">Clipboard</span>
-        </button>
-        <button type="button" data-cmd="copy-phone" class="cmd-item w-full flex items-center justify-between px-3 py-2 rounded-xl text-left hover:bg-black/5 dark:hover:bg-white/10 text-on-surface dark:text-white text-sm transition-colors cursor-pointer group">
-          <span class="flex items-center gap-2.5">
-            <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface-variant dark:text-text-muted-dark group-hover:text-primary dark:group-hover:text-white">call</span>
-            <span>Copy Phone Number</span>
-          </span>
-          <span class="font-label-code text-[11px] text-on-surface-variant dark:text-text-muted-dark">Clipboard</span>
+          <span class="font-label-code text-[12px] text-on-surface-variant dark:text-text-muted-dark">Clipboard</span>
         </button>
         <button type="button" data-cmd="toggle-theme" class="cmd-item w-full flex items-center justify-between px-3 py-2 rounded-xl text-left hover:bg-black/5 dark:hover:bg-white/10 text-on-surface dark:text-white text-sm transition-colors cursor-pointer group">
           <span class="flex items-center gap-2.5">
             <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface-variant dark:text-text-muted-dark group-hover:text-primary dark:group-hover:text-white">dark_mode</span>
             <span>Toggle Theme</span>
           </span>
-          <span class="font-label-code text-[11px] text-on-surface-variant dark:text-text-muted-dark">Theme</span>
+          <span class="font-label-code text-[12px] text-on-surface-variant dark:text-text-muted-dark">Theme</span>
         </button>
         <button type="button" data-cmd="open-link" data-url="https://github.com/prajesh-tech" class="cmd-item w-full flex items-center justify-between px-3 py-2 rounded-xl text-left hover:bg-black/5 dark:hover:bg-white/10 text-on-surface dark:text-white text-sm transition-colors cursor-pointer group">
           <span class="flex items-center gap-2.5">
             <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface-variant dark:text-text-muted-dark group-hover:text-primary dark:group-hover:text-white">code</span>
             <span>Open GitHub Profile</span>
           </span>
-          <span class="font-label-code text-[11px] text-on-surface-variant dark:text-text-muted-dark">↗</span>
+          <span class="font-label-code text-[12px] text-on-surface-variant dark:text-text-muted-dark">↗</span>
         </button>
-        <button type="button" data-cmd="open-link" data-url="https://linkedin.com/in/prajesh-kaniganti" class="cmd-item w-full flex items-center justify-between px-3 py-2 rounded-xl text-left hover:bg-black/5 dark:hover:bg-white/10 text-on-surface dark:text-white text-sm transition-colors cursor-pointer group">
+        <button type="button" data-cmd="open-link" data-url="https://www.linkedin.com/in/prajesh-kaniganti-20453538a" class="cmd-item w-full flex items-center justify-between px-3 py-2 rounded-xl text-left hover:bg-black/5 dark:hover:bg-white/10 text-on-surface dark:text-white text-sm transition-colors cursor-pointer group">
           <span class="flex items-center gap-2.5">
             <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface-variant dark:text-text-muted-dark group-hover:text-primary dark:group-hover:text-white">connect_without_contact</span>
             <span>Open LinkedIn Profile</span>
           </span>
-          <span class="font-label-code text-[11px] text-on-surface-variant dark:text-text-muted-dark">↗</span>
+          <span class="font-label-code text-[12px] text-on-surface-variant dark:text-text-muted-dark">↗</span>
         </button>
       </div>
 
       <!-- Footer Keyboard Hints -->
-      <div class="px-4 py-2 border-t border-black/5 dark:border-white/10 flex items-center justify-between text-[11px] font-label-code text-on-surface-variant dark:text-text-muted-dark bg-surface-container/50 dark:bg-black/20">
+      <div class="px-4 py-2 border-t border-black/5 dark:border-white/10 flex items-center justify-between text-[12px] font-label-code text-on-surface-variant dark:text-text-muted-dark bg-surface-container/50 dark:bg-black/20">
         <span class="flex items-center gap-1.5">
           <span>Navigate</span>
           <kbd class="px-1.5 py-0.5 rounded bg-surface-container dark:bg-[#202028]">↑</kbd>

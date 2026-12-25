@@ -18,13 +18,6 @@
   }
 }
 
-html {
-  scrollbar-width: none;
-}
-::-webkit-scrollbar {
-  display: none;
-}
-
 /* Theme Variables */
 :root {
   --spotlight-color: rgba(99, 102, 241, 0.12);
